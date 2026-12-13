@@ -1,11 +1,11 @@
 'use client';
 
+import { Box, Container, SimpleGrid, Skeleton, Text } from '@mantine/core';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import nProgress from 'nprogress';
 import { parseAsInteger, useQueryState } from 'nuqs';
 import { useCallback, useEffect } from 'react';
-import { Placeholder } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 
 import { Empty } from '@/app/(components)/empty/empty';
@@ -73,59 +73,64 @@ export const PortfolioView2 = () => {
 
   return (
     <div className='portfolio section doodle-background'>
-      <div className='container'>
-        <div className='row header'>
-          <div className='col'>
-            <SectionTitle
-              title={capitalizeEachWord(t('portfolio'))}
-              subTitle={t('portfolio-desc')}
-            />
-            <PortfolioFilter2
-              year={year}
-              setYear={handleSetYear}
-              portfolioYears={portfolioYears}
-              type={type}
-              setType={handleSetType}
-              portfolioCategories={portfolioCategories}
-            />
-            {!portfoliosLoading ? (
-              (portfoliosResponse?.meta?.totalAllData ?? 0) > 0 && (
-                <p
-                  className='text-center text-secondary mt-3 mb-0'
-                  dangerouslySetInnerHTML={{
-                    __html: t('showing-result', {
-                      totalData: portfoliosResponse?.meta?.totalData,
-                      totalAllData: portfoliosResponse?.meta?.totalAllData,
-                    }),
-                  }}
-                />
-              )
-            ) : (
-              <Placeholder animation='glow'>
-                <Placeholder style={{ height: '40px' }} />
-              </Placeholder>
-            )}
-          </div>
+      <Container size='xl' px='0.75rem'>
+        <div className='header'>
+          <SectionTitle
+            title={capitalizeEachWord(t('portfolio'))}
+            subTitle={t('portfolio-desc')}
+          />
+          <PortfolioFilter2
+            year={year}
+            setYear={handleSetYear}
+            portfolioYears={portfolioYears}
+            type={type}
+            setType={handleSetType}
+            portfolioCategories={portfolioCategories}
+          />
+          {!portfoliosLoading ? (
+            (portfoliosResponse?.meta?.totalAllData ?? 0) > 0 && (
+              <Text
+                ta='center'
+                c='dimmed'
+                mt='md'
+                dangerouslySetInnerHTML={{
+                  __html: t('showing-result', {
+                    totalData: portfoliosResponse?.meta?.totalData,
+                    totalAllData: portfoliosResponse?.meta?.totalAllData,
+                  }),
+                }}
+              />
+            )
+          ) : (
+            <Skeleton height={24} width={160} mx='auto' mt='md' />
+          )}
         </div>
-        <div
-          className='row porfolios mb-lg-5 mb-3'
-          style={{ position: 'relative' }}
+        <SimpleGrid
+          className='porfolios'
+          cols={{ base: 1, sm: 2, xl: 3 }}
+          spacing='1.5rem'
+          verticalSpacing={{ base: '1rem', sm: '1.5rem' }}
+          // header margin + the old row's vertical gutter (they don't collapse)
+          mt={{ base: '3rem', sm: '3.5rem', md: '2.5rem' }}
+          mb={{ base: '1rem', md: '3rem' }}
+          pos='relative'
         >
           {!portfoliosLoading ? (
             (portfoliosResponse?.data?.length ?? 0) > 0 ? (
               <AnimatedList
                 items={portfoliosResponse?.data ?? []}
                 getKey={(portfolio) => portfolio.slug ?? portfolio.title}
-                itemClassName='col-xxl-4 col-md-6 col-12 gx-4 gy-md-4 gy-3'
                 renderItem={(portfolio) => <PortfolioItem2 {...portfolio} />}
               />
             ) : (
-              <Empty />
+              <Box style={{ gridColumn: '1 / -1' }}>
+                <Empty />
+              </Box>
             )
           ) : (
             <PortfolioItem2Loading count={limit} />
           )}
-        </div>
+        </SimpleGrid>
         {(portfoliosResponse?.meta?.totalAllData ?? 0) > 0 && (
           <Pagination
             position='center'
@@ -136,7 +141,7 @@ export const PortfolioView2 = () => {
             )}
           />
         )}
-      </div>
+      </Container>
     </div>
   );
 };

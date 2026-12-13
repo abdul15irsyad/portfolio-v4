@@ -1,10 +1,11 @@
+import { Box, Container, Grid, GridCol } from '@mantine/core';
+
 import { BackButton } from '@/app/(components)/back-button/back-button';
 import Donate from '@/app/(components)/donate/donate';
 import { Blog as BlogType } from '@/types/blog.type';
 
 import { BlogDetail } from './blog-detail';
 import { BlogDetailSidebar } from './blog-detail-sidebar';
-
 export const BlogDetailView = ({
   blog,
   latestBlogs,
@@ -14,22 +15,24 @@ export const BlogDetailView = ({
 }) => {
   return (
     <div className='blog-detail section doodle-background'>
-      <div className='container'>
-        <div className='row mb-5'>
-          <div className='col-xl-8 col-lg-9'>
+      <Container size='xl' px='0.75rem'>
+        <Grid columnGap='1.5rem' rowGap={0} mb='3rem'>
+          <GridCol span={{ base: 12, md: 9, lg: 8 }}>
             <BlogDetail blog={blog} />
-          </div>
-          <div className='col-xl-3 offset-xl-1 col-lg-3 blog-sidebar'>
+          </GridCol>
+          <GridCol
+            span={{ base: 12, md: 3 }}
+            offset={{ lg: 1 }}
+            className='blog-sidebar'
+          >
             <BlogDetailSidebar blog={blog} latestBlogs={latestBlogs} />
             <Donate />
-          </div>
-        </div>
-        <div className='row'>
-          <div className='col'>
-            <BackButton />
-          </div>
-        </div>
-      </div>
+          </GridCol>
+        </Grid>
+        <Box>
+          <BackButton />
+        </Box>
+      </Container>
     </div>
   );
 };

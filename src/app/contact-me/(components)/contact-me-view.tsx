@@ -2,12 +2,24 @@
 import './contact-me.css';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  Alert,
+  Button,
+  Card,
+  Container,
+  Grid,
+  Group,
+  Text,
+  Textarea,
+  TextInput,
+  Title,
+} from '@mantine/core';
+import { IconAlertCircle, IconSend } from '@tabler/icons-react';
 import { useMutation } from '@tanstack/react-query';
 import axios, { AxiosError } from 'axios';
 import Image from 'next/image';
 import nProgress from 'nprogress';
 import { useEffect, useState } from 'react';
-import { Alert, Button, Card, Form } from 'react-bootstrap';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
@@ -20,6 +32,11 @@ import { capitalize, capitalizeEachWord } from '@/utils/change-case';
 
 import { SuccessNotification } from './success-notification';
 
+const fieldProps = {
+  size: 'md',
+  labelProps: { fz: 'sm', fw: 700, mb: '0.5rem' },
+  classNames: { input: 'contact-input' },
+} as const;
 export const ContactMeView = () => {
   const { t } = useTranslation();
   const [alert, setAlert] = useState<{
@@ -145,115 +162,103 @@ export const ContactMeView = () => {
 
   return (
     <div className='contact-me section doodle-background'>
-      <div className='container'>
+      <Container size='xl' px='0.75rem'>
         <SectionTitle title={capitalizeEachWord(t('contact'))} />
-        <div className='row justify-content-center align-items-center'>
-          <div className='col-md-6 col-12 d-lg-flex d-none'>
+        <Grid justify='center' align='center' columnGap='1.5rem' rowGap={0}>
+          <Grid.Col span={6} visibleFrom='md'>
             <Reveal className='contact-form-image'>
               <Image src={'/ask.png'} alt='ask' width={320} height={320} />
             </Reveal>
-          </div>
-          <Reveal className='col-lg-6 col-md-9 col-12' delay={0.1}>
-            <Card className='contact-form-wrapper'>
-              <h2 className='fw-bold fs-4 text-primary'>
-                {capitalize(t('say-anything-to-me'))}
-              </h2>
-              <p className='text-muted fs-6'>{t('say-anything-to-me-desc')}</p>
-              {alert.active &&
-                (alert.type === 'success' ? (
-                  <SuccessNotification
-                    message={
-                      typeof alert.message === 'string'
-                        ? alert?.message
-                        : alert?.message?.()
-                    }
-                    onClose={() => setAlert({ active: false })}
-                  />
-                ) : (
-                  <Alert
-                    variant={'warning'}
-                    onClose={() => setAlert({ active: false })}
-                    dismissible
-                    transition={true}
-                  >
-                    <div className='d-flex'>
-                      <i className={`bi bi-exclamation-circle me-2`}></i>
-                      <p className='mb-0'>
-                        {typeof alert.message === 'string'
+          </Grid.Col>
+          <Grid.Col span={{ base: 12, sm: 9, md: 6 }}>
+            <Reveal delay={0.1}>
+              <Card withBorder className='contact-form-wrapper'>
+                <Title
+                  order={2}
+                  fz={{ base: '1.3rem', lg: '1.5rem' }}
+                  fw={700}
+                  c='brand'
+                  mb='0.5rem'
+                >
+                  {capitalize(t('say-anything-to-me'))}
+                </Title>
+                <Text c='dimmed' mb='1rem'>
+                  {t('say-anything-to-me-desc')}
+                </Text>
+                {alert.active &&
+                  (alert.type === 'success' ? (
+                    <SuccessNotification
+                      message={
+                        typeof alert.message === 'string'
                           ? alert?.message
-                          : alert?.message?.()}
-                      </p>
-                    </div>
-                  </Alert>
-                ))}
-              {!(alert.active && alert.type === 'success') && (
-                <FormProvider {...methods}>
-                  <Form onSubmit={!isSubmitting ? onSubmit : undefined}>
-                    <Form.Group className='mb-3' controlId='formName'>
-                      <Form.Label className='fw-bold small'>
-                        {capitalize(t('name'))}
-                      </Form.Label>
-                      <Form.Control
+                          : alert?.message?.()
+                      }
+                      onClose={() => setAlert({ active: false })}
+                    />
+                  ) : (
+                    <Alert
+                      color='yellow'
+                      icon={<IconAlertCircle />}
+                      withCloseButton
+                      onClose={() => setAlert({ active: false })}
+                      mb='md'
+                    >
+                      {typeof alert.message === 'string'
+                        ? alert?.message
+                        : alert?.message?.()}
+                    </Alert>
+                  ))}
+                {!(alert.active && alert.type === 'success') && (
+                  <FormProvider {...methods}>
+                    <form
+                      onSubmit={!isSubmitting ? onSubmit : undefined}
+                      noValidate
+                    >
+                      <TextInput
                         {...register('name')}
-                        type='text'
+                        {...fieldProps}
+                        id='formName'
+                        label={capitalize(t('name'))}
                         placeholder={t('name-placeholder')}
-                        isInvalid={!!errors.name?.message}
+                        error={errors.name?.message}
+                        mb='md'
                       />
-                      {/* <Form.Check
-                      name="isAnonymous"
-                      className="small text-secondary"
-                      inline
-                      type="checkbox"
-                      label={t('anonymous')}
-                    /> */}
-                      <Form.Control.Feedback type='invalid'>
-                        {errors.name?.message}
-                      </Form.Control.Feedback>
-                    </Form.Group>
-                    <Form.Group className='mb-3' controlId='formAddress'>
-                      <Form.Label className='fw-bold small'>{`${capitalize(t('address'))} (${t('optional')})`}</Form.Label>
-                      <Form.Control
+                      <TextInput
                         {...register('address')}
-                        type='text'
+                        {...fieldProps}
+                        id='formAddress'
+                        label={`${capitalize(t('address'))} (${t('optional')})`}
                         placeholder={t('address-placeholder')}
-                        isInvalid={!!errors.address?.message}
+                        error={errors.address?.message}
+                        mb='md'
                       />
-                      <Form.Control.Feedback type='invalid'>
-                        {errors.address?.message}
-                      </Form.Control.Feedback>
-                    </Form.Group>
-                    <Form.Group className='mb-4' controlId='formMessage'>
-                      <Form.Label className='fw-bold small'>
-                        {capitalize(t('message'))}
-                      </Form.Label>
-                      <Form.Control
+                      <Textarea
                         {...register('message')}
-                        as='textarea'
+                        {...fieldProps}
+                        id='formMessage'
                         rows={6}
+                        label={capitalize(t('message'))}
                         placeholder={t('message-placeholder')}
-                        isInvalid={!!errors.message?.message}
+                        error={errors.message?.message}
+                        mb='lg'
                       />
-                      <Form.Control.Feedback type='invalid'>
-                        {errors.message?.message}
-                      </Form.Control.Feedback>
-                    </Form.Group>
-                    <div className='d-flex justify-content-end'>
-                      <Button
-                        type='submit'
-                        variant='primary'
-                        disabled={isSubmitting}
-                      >
-                        <i className='bi bi-send me-2' />
-                        {capitalize(t('submit'))}
-                      </Button>
-                    </div>
-                  </Form>
-                </FormProvider>
-              )}
-            </Card>
-          </Reveal>
-        </div>
-      </div>
+                      <Group justify='flex-end'>
+                        <Button
+                          type='submit'
+                          loading={isSubmitting}
+                          leftSection={<IconSend size='1em' />}
+                        >
+                          {capitalize(t('submit'))}
+                        </Button>
+                      </Group>
+                    </form>
+                  </FormProvider>
+                )}
+              </Card>
+            </Reveal>
+          </Grid.Col>
+        </Grid>
+      </Container>
     </div>
   );
 };

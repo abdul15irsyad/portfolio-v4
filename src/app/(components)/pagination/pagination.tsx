@@ -1,5 +1,6 @@
 'use client';
 
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { Options } from 'nuqs';
 import React from 'react';
 
@@ -33,7 +34,7 @@ export const Pagination = ({
         className={`${styles.item} ${currentPage === 1 ? styles.disable : ''}`}
         onClick={() => setCurrentPage(currentPage - 1)}
       >
-        <i className='bi bi-chevron-left'></i>
+        <IconChevronLeft size='1em' />
       </div>
       <div className={styles.items}>
         {[...Array(totalPage)].map((_, index) => {
@@ -68,7 +69,7 @@ export const Pagination = ({
         className={`${styles.item} ${currentPage === totalPage ? styles.disable : ''}`}
         onClick={() => setCurrentPage(currentPage + 1)}
       >
-        <i className='bi bi-chevron-right'></i>
+        <IconChevronRight size='1em' />
       </div>
     </div>
   );

@@ -8,9 +8,8 @@ import { yearsOfExperience } from '@/data/work-experiences.data';
 
 import { useCustomMediaQuery } from '../(hooks)/use-custom-media-query';
 import { Reveal } from './motion/reveal';
-import { CustomMantineProvider } from './provider/mantine-provider';
 
-const PersonalInfoContent = () => {
+export const PersonalInfo = () => {
   const theme = useMantineTheme();
   const { t } = useTranslation();
   const { isDesktop } = useCustomMediaQuery();
@@ -35,7 +34,7 @@ const PersonalInfoContent = () => {
                 width={isDesktop ? 80 : 40}
                 height={isDesktop ? 80 : 40}
                 style={{
-                  filter: 'var(--bs-primary-filter)',
+                  filter: 'var(--app-primary-filter)',
                   width: 'auto',
                   maxWidth: '100%',
                   height: 'auto',
@@ -61,13 +60,5 @@ const PersonalInfoContent = () => {
         </Reveal>
       </Container>
     </Box>
-  );
-};
-
-export const PersonalInfo = () => {
-  return (
-    <CustomMantineProvider>
-      <PersonalInfoContent />
-    </CustomMantineProvider>
   );
 };

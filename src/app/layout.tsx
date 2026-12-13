@@ -1,8 +1,10 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap-icons/font/bootstrap-icons.css';
+import '@mantine/core/styles.css';
+import '@mantine/carousel/styles.css';
+import './base.css';
 import './globals.css';
 import '@/app/(components)/layout/navbar.css';
 
+import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import { Geist, Inter, Outfit } from 'next/font/google';
@@ -77,7 +79,10 @@ export const metadata: Metadata = {
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en'>
+    <html lang='en' {...mantineHtmlProps}>
+      <head>
+        <ColorSchemeScript defaultColorScheme='light' />
+      </head>
       <body
         className={`${outfit.className} ${inter.style.fontFamily} ${geist.style.fontFamily}`}
       >

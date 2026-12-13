@@ -1,5 +1,6 @@
 'use client';
 
+import { Box, Container, SimpleGrid } from '@mantine/core';
 import Image from 'next/image';
 import { parseAsInteger, useQueryState } from 'nuqs';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -82,18 +83,22 @@ export const SideProjectView = () => {
 
   return (
     <div className='side-project section doodle-background'>
-      <div className='container'>
+      <Container size='xl' px='0.75rem'>
         <SectionTitle
           title={capitalizeEachWord(t('side-project'))}
           subTitle={t('side-project-desc')}
         />
-        <div className='row justify-content-center'>
-          <div className='col-auto stacks user-select-none'>
-            {stacks?.map(({ label, icon, slug }, index) => {
+        <Box>
+          <div className='stacks' role='group' aria-label='filter by stack'>
+            {stacks?.map(({ label, icon, slug }) => {
+              const isActive = activeStacks.includes(slug);
               return (
-                <div
-                  key={index}
-                  className={`stack ${activeStacks?.includes(slug) ? 'active' : ''}`}
+                <button
+                  key={slug}
+                  type='button'
+                  className={`stack ${isActive ? 'active' : ''}`}
+                  aria-pressed={isActive}
+                  title={label}
                   onClick={() => toggleStack(slug)}
                 >
                   <Image
@@ -103,34 +108,37 @@ export const SideProjectView = () => {
                     height={100}
                     loading='eager'
                   />
-                </div>
+                </button>
               );
             })}
           </div>
-          <div
-            className='col-12 text-center'
+          <Box
+            ta='center'
             style={{
-              visibility:
-                (activeStacks ?? []).length > 0 ? 'visible' : 'hidden',
+              visibility: activeStacks.length > 0 ? 'visible' : 'hidden',
             }}
           >
             <ClearButton onClick={clearStacks} />
-          </div>
-        </div>
-        <div className='row' style={{ position: 'relative' }}>
+          </Box>
+        </Box>
+        <SimpleGrid
+          cols={{ base: 1, sm: 2, lg: 3 }}
+          spacing='1.5rem'
+          verticalSpacing={0}
+          pos='relative'
+        >
           {paginatedSideProjects.length > 0 ? (
             <AnimatedList
               items={paginatedSideProjects}
               getKey={(sideProject) => sideProject.img}
-              itemClassName='col-xl-4 col-md-6'
               renderItem={(sideProject) => <SideProjectItem {...sideProject} />}
             />
           ) : (
-            <div style={{ padding: '2rem 1rem' }}>
+            <Box p='2rem 1rem' style={{ gridColumn: '1 / -1' }}>
               <Empty />
-            </div>
+            </Box>
           )}
-        </div>
+        </SimpleGrid>
         {filteredSideProjects.length > 0 && (
           <Pagination
             position='center'
@@ -139,7 +147,7 @@ export const SideProjectView = () => {
             totalPage={Math.ceil(filteredSideProjects.length / limit)}
           />
         )}
-      </div>
+      </Container>
     </div>
   );
 };

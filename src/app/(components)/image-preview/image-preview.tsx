@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { IconX } from '@tabler/icons-react';
 import { MouseEvent, SetStateAction } from 'react';
 
 import styles from './image-preview.module.css';
@@ -29,7 +30,7 @@ const ImagePreview = ({ modal, setModal }: Prop) => {
       style={{ display: `${modal.show ? 'flex' : 'none'}` }}
       onClick={handleClick}
     >
-      <i className={`${styles.close} bi bi-x`}></i>
+      <IconX className={styles.close} size={48} stroke={1.5} />
       <img
         src={modal.image!}
         className={styles[modal.size ?? 'lg']}

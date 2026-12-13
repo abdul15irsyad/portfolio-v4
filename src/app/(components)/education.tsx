@@ -16,9 +16,8 @@ import { capitalizeEachWord } from '@/utils/change-case';
 import { useCustomMediaQuery } from '../(hooks)/use-custom-media-query';
 import styles from './education.module.css';
 import { Reveal, RevealGroup, RevealItem } from './motion/reveal';
-import { CustomMantineProvider } from './provider/mantine-provider';
 
-const EducationContent = () => {
+export const Education = () => {
   const theme = useMantineTheme();
   const { t } = useTranslation();
   const { isDesktop } = useCustomMediaQuery();
@@ -102,9 +101,3 @@ const EducationContent = () => {
     </Box>
   );
 };
-
-export const Education = () => (
-  <CustomMantineProvider>
-    <EducationContent />
-  </CustomMantineProvider>
-);

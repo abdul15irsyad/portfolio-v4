@@ -3,15 +3,15 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem;
-  border: 1px solid rgba(var(--bs-dark-rgb), 0.2);
+  border: 1px solid rgba(var(--app-dark-rgb), 0.2);
   border-radius: 0.5rem;
   user-select: none;
   background-color: rgba(255, 255, 255, 1);
 }
 
 .portfolio-team:hover {
-  /* background-color: rgba(var(--bs-secondary-rgb), 0.1); */
-  box-shadow: 0px 0px 10px 0px rgba(var(--bs-secondary-rgb), 0.25);
+  /* background-color: rgba(var(--app-secondary-rgb), 0.1); */
+  box-shadow: 0px 0px 10px 0px rgba(var(--app-secondary-rgb), 0.25);
 }
 
 .portfolio-team .image img {
@@ -19,7 +19,7 @@
   height: 40px;
   object-fit: cover;
   border-radius: 0.5rem;
-  border: 1px solid rgba(var(--bs-dark-rgb), 0.1);
+  border: 1px solid rgba(var(--app-dark-rgb), 0.1);
   transition: 0.3s;
 }
 
@@ -40,12 +40,12 @@
 }
 
 .portfolio-team:hover .detail .name {
-  color: var(--bs-primary);
+  color: var(--app-primary);
 }
 
 .portfolio-team .detail .role {
   font-size: 12px;
-  color: rgba(var(--bs-dark-rgb), 0.5);
+  color: rgba(var(--app-dark-rgb), 0.5);
 }
 
 @media screen and (max-width: 767px) {
@@ -60,6 +60,6 @@
 
   .portfolio-team .detail .role {
     font-size: 11px;
-    color: rgba(var(--bs-dark-rgb), 0.5);
+    color: rgba(var(--app-dark-rgb), 0.5);
   }
 }

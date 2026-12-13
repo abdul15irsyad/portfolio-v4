@@ -1,5 +1,6 @@
 'use client';
 
+import { IconCalendarWeek, IconStopwatch } from '@tabler/icons-react';
 import dayjs from 'dayjs';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -112,11 +113,11 @@ export const BlogDetail = ({ blog }: { blog: BlogInterface }) => {
               </div>
             ))}
           <div className='blog-detail-created-at'>
-            <i className='bi bi-calendar4-week'></i>
+            <IconCalendarWeek />
             {renderTimestamp(dayjs(blog.publishedAt).toString())}
           </div>
           <div className='blog-detail-min-read'>
-            <i className='bi bi-stopwatch'></i>
+            <IconStopwatch />
             {minutesRead} {t('minutes-read')}
           </div>
         </div>

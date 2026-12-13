@@ -3,7 +3,6 @@
 import { Select } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 
-import { CustomMantineProvider } from '@/app/(components)/provider/mantine-provider';
 import { capitalizeEachWord } from '@/utils/change-case';
 
 export interface PortfolioFilterProps {
@@ -21,7 +20,7 @@ export interface PortfolioFilterProps {
   }[];
 }
 
-const PortfolioFilter2Content = ({
+export const PortfolioFilter2 = ({
   year,
   setYear,
   portfolioYears,
@@ -55,9 +54,3 @@ const PortfolioFilter2Content = ({
     </div>
   );
 };
-
-export const PortfolioFilter2 = (props: PortfolioFilterProps) => (
-  <CustomMantineProvider>
-    <PortfolioFilter2Content {...props} />
-  </CustomMantineProvider>
-);

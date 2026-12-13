@@ -22,9 +22,8 @@ import { getShortLongDate } from '@/utils/date.util';
 
 import { useCustomMediaQuery } from '../(hooks)/use-custom-media-query';
 import { Reveal } from './motion/reveal';
-import { CustomMantineProvider } from './provider/mantine-provider';
 
-const WorkExperience2Content = () => {
+export const WorkExperience2 = () => {
   const theme = useMantineTheme();
   const { t, i18n } = useTranslation();
   const { isDesktop, isMobile } = useCustomMediaQuery();
@@ -205,13 +204,5 @@ const WorkExperience2Content = () => {
         </Stack>
       </Container>
     </Box>
-  );
-};
-
-export const WorkExperience2 = () => {
-  return (
-    <CustomMantineProvider>
-      <WorkExperience2Content />
-    </CustomMantineProvider>
   );
 };

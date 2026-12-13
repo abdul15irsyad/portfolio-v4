@@ -2,17 +2,10 @@
   margin: 0 0 0 0.5rem;
 }
 
-.disclaimer i {
-  color: rgba(var(--bs-dark-rgb), 0.75) !important;
+.disclaimer {
+  display: inline-flex;
+  color: rgba(var(--app-dark-rgb), 0.75);
   cursor: pointer;
-}
-
-.disclaimer-popover {
-  box-shadow: 0 0 20px 10px rgba(0, 0, 0, 0.1);
-}
-
-.disclaimer-popover h6 {
-  color: var(--bs-danger);
 }
 
 .nih-buat-jajan img {

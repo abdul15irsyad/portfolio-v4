@@ -9,7 +9,7 @@ export const SectionTitle = ({
 }) => {
   return (
     <>
-      <h1 className={`${styles.title} text-center`}>{title}</h1>
+      <h1 className={styles.title}>{title}</h1>
       {subTitle && <p className={styles['sub-title']}>{subTitle}</p>}
       <hr />
     </>

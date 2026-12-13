@@ -1,10 +1,11 @@
 'use client';
 
+import { Box, Button, Container, Grid, Skeleton } from '@mantine/core';
+import { IconChevronRight } from '@tabler/icons-react';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Placeholder } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 
 import { Reveal } from '@/app/(components)/motion/reveal';
@@ -27,44 +28,28 @@ export const LatestBlog = () => {
   });
   return (
     <section className='latest-blog section doodle-background'>
-      <div className='container'>
-        <div className='row align-items-center'>
-          <div className='col-12 col-lg-6'>
+      <Container size='xl' px='0.75rem'>
+        <Grid align='center' columnGap='1.5rem' rowGap={0}>
+          <Grid.Col span={{ base: 12, md: 6 }} className='latest-blog-intro'>
             <h1 className='title'>{capitalizeEachWord(t('latest-blog'))}</h1>
-            <p className='sub-title mb-4 mb-lg-5'>
-              {capitalize(t('latest-blog-desc'))}
-            </p>
-            <Link href='/blog' className='btn btn-primary btn-show-all-page'>
-              {capitalizeEachWord(t('see-item', { item: t('all-blogs') }))}{' '}
-              <i className='bi bi-chevron-right'></i>
-            </Link>
-          </div>
-          <div className='col-12 col-lg-6'>
+            <p className='sub-title'>{capitalize(t('latest-blog-desc'))}</p>
+            <Button
+              component={Link}
+              href='/blog'
+              visibleFrom='md'
+              rightSection={<IconChevronRight size='1em' />}
+            >
+              {capitalizeEachWord(t('see-item', { item: t('all-blogs') }))}
+            </Button>
+          </Grid.Col>
+          <Grid.Col span={{ base: 12, md: 6 }}>
             <Reveal className='latest-blog-item'>
               {isLoading ? (
-                <>
-                  <Placeholder animation='glow'>
-                    <Placeholder
-                      sm={12}
-                      style={{
-                        height: '224px',
-                        borderRadius: '1rem',
-                        marginBottom: '.5rem',
-                      }}
-                    />
-                    <div className='text-center'>
-                      <Placeholder
-                        sm={10}
-                        style={{
-                          display: 'inline-block',
-                          height: '20px',
-                          marginBottom: '.5rem',
-                        }}
-                      />
-                      <Placeholder sm={4} size='lg' />
-                    </div>
-                  </Placeholder>
-                </>
+                <Box>
+                  <Skeleton height={224} radius='lg' mb='xs' />
+                  <Skeleton height={20} width='83%' mx='auto' mb='xs' />
+                  <Skeleton height={16} width='33%' mx='auto' />
+                </Box>
               ) : (
                 latestBlog?.data && (
                   <>
@@ -93,9 +78,9 @@ export const LatestBlog = () => {
                 )
               )}
             </Reveal>
-          </div>
-        </div>
-      </div>
+          </Grid.Col>
+        </Grid>
+      </Container>
     </section>
   );
 };

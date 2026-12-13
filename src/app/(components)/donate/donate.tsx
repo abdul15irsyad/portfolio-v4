@@ -1,10 +1,11 @@
 'use client';
 
+import { Flex, Tooltip } from '@mantine/core';
+import { IconGift, IconInfoCircle } from '@tabler/icons-react';
 import { Quicksand } from 'next/font/google';
 import { Bree_Serif } from 'next/font/google';
 import Image from 'next/image';
 import Link from 'next/link';
-import { OverlayTrigger, Popover } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 
 import { capitalize } from '@/utils/change-case';
@@ -30,29 +31,31 @@ export default () => {
   return (
     <div className={`${styles.donate} box-container`}>
       <h5 className='box-container-title'>
-        <i className='bi bi-gift'></i>
+        <IconGift />
         <span>{capitalize(t('support'))}</span>
-        <OverlayTrigger
-          trigger={['hover', 'focus']}
-          placement='top'
-          overlay={
-            <Popover className={styles['disclaimer-popover']}>
-              <Popover.Body>
-                <p className='mb-0'>{t('donate-msg')}😇</p>
-              </Popover.Body>
-            </Popover>
-          }
+        <Tooltip
+          label={`${t('donate-msg')}😇`}
+          multiline
+          w={260}
+          withArrow
+          position='top'
+          events={{ hover: true, focus: true, touch: true }}
         >
-          <span className={styles.disclaimer}>
-            <i className='bi bi-info-circle m-0'></i>
+          <span className={styles.disclaimer} tabIndex={0}>
+            <IconInfoCircle size='1em' />
           </span>
-        </OverlayTrigger>
+        </Tooltip>
       </h5>
-      <div className='d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start align-items-center'>
+      <Flex
+        wrap='wrap'
+        gap='md'
+        align='center'
+        justify={{ base: 'center', md: 'flex-start' }}
+      >
         <Trakteer />
         {/* <NihBuatJajan /> */}
         <BuyMeACoffe />
-      </div>
+      </Flex>
     </div>
   );
 };

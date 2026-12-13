@@ -1,0 +1,15 @@
+.form {
+  max-width: 500px;
+  margin: 0 auto;
+  /* padding (not margin) so it doesn't collapse into .header's margin */
+  padding-bottom: 1rem;
+}
+.form .input {
+  height: 2.375rem;
+  min-height: 2.375rem;
+  font-size: 15px;
+  border-color: rgba(var(--app-secondary-rgb), 0.25);
+}
+.form .input::placeholder {
+  color: var(--app-secondary);
+}

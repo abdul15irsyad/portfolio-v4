@@ -1,7 +1,7 @@
 .meta-badge {
   display: inline-flex;
-  background-color: rgba(var(--bs-primary-rgb), 0.1);
-  color: rgba(var(--bs-primary-rgb), 1);
+  background-color: rgba(var(--app-primary-rgb), 0.1);
+  color: rgba(var(--app-primary-rgb), 1);
   padding: 0.125rem 0.5rem;
   font-size: 12px;
   font-weight: 600;

@@ -20,7 +20,6 @@ import { capitalizeEachWord } from '@/utils/change-case';
 
 import { useCustomMediaQuery } from '../(hooks)/use-custom-media-query';
 import { Reveal, RevealGroup, RevealItem } from './motion/reveal';
-import { CustomMantineProvider } from './provider/mantine-provider';
 
 const ProgrammingLogo = ({ logo, name }: { logo: string; name: string }) => (
   <Image
@@ -97,7 +96,7 @@ const CategoryItem = ({
   );
 };
 
-const Programming2Content = () => {
+export const Programming2 = () => {
   const theme = useMantineTheme();
   const { t } = useTranslation();
   const { isDesktop } = useCustomMediaQuery();
@@ -199,13 +198,5 @@ const Programming2Content = () => {
         </RevealGroup>
       </Container>
     </Box>
-  );
-};
-
-export const Programming2 = () => {
-  return (
-    <CustomMantineProvider>
-      <Programming2Content />
-    </CustomMantineProvider>
   );
 };

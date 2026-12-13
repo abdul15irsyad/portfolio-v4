@@ -6,6 +6,13 @@
   padding: 0 8rem;
 }
 
+.contact-me .contact-input {
+  font-size: 1rem;
+}
+.contact-me input.contact-input {
+  height: 2.375rem;
+  min-height: 2.375rem;
+}
 .contact-me .contact-form-wrapper {
   border-radius: 1rem;
   padding: 2rem;

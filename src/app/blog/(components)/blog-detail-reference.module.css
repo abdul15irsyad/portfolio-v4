@@ -48,12 +48,18 @@
   line-clamp: 1;
   -webkit-line-clamp: 1;
 }
+.blog-detail-reference .text p.url,
+.blog-detail-reference .text p.desc {
+  color: var(--app-secondary);
+}
 .blog-detail-reference .text p.url {
+  margin-bottom: 0.25rem;
   text-decoration: underline;
   line-clamp: 1;
   -webkit-line-clamp: 1;
 }
 .blog-detail-reference .text p.desc {
+  margin-bottom: 0;
   line-clamp: 2;
   -webkit-line-clamp: 2;
 }

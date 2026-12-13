@@ -52,8 +52,7 @@
   position: absolute;
   top: 1rem;
   right: 1rem;
-  line-height: 48px;
-  font-size: 48px;
+  cursor: pointer;
 }
 
 .image-preview .close:hover {

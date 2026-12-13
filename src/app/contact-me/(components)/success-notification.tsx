@@ -1,9 +1,9 @@
 import './success-notification.css';
 
+import { CloseButton, Flex } from '@mantine/core';
 import Image from 'next/image';
 
 import { capitalize } from '@/utils/change-case';
-
 export const SuccessNotification = ({
   message,
   onClose,
@@ -12,7 +12,13 @@ export const SuccessNotification = ({
   onClose?: () => void;
 }) => {
   return (
-    <div className='success-notification d-flex justify-content-center align-items-center gap-md-4 gap-3 p-4'>
+    <Flex
+      className='success-notification'
+      justify='center'
+      align='center'
+      gap={{ base: '1rem', sm: '1.5rem' }}
+      p='1.5rem'
+    >
       <Image
         src='/images/mail-success.png'
         alt='success message icon'
@@ -20,17 +26,14 @@ export const SuccessNotification = ({
         height={100}
         className='success-notification-img'
       />
-      <h6 className='mb-0 text-muted'>{capitalize(message ?? '')}</h6>
+      <h6 className='success-notification-text'>{capitalize(message ?? '')}</h6>
       {onClose && (
-        <div className='btn-close-wrapper'>
-          <button
-            type='button'
-            className='btn-close'
-            aria-label='Close alert'
-            onClick={onClose}
-          ></button>
-        </div>
+        <CloseButton
+          className='success-notification-close'
+          aria-label='Close alert'
+          onClick={onClose}
+        />
       )}
-    </div>
+    </Flex>
   );
 };

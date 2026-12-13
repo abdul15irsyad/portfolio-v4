@@ -13,7 +13,7 @@
   left: 0.75rem;
   overflow: hidden;
   border-radius: 0.5rem;
-  border: 1px solid rgba(var(--bs-dark-rgb), 0.15);
+  border: 1px solid rgba(var(--app-dark-rgb), 0.15);
   padding: 0.25rem;
 }
 .portfolio-item-2 .image-container .company img {
@@ -74,7 +74,7 @@
 .portfolio-item-2 .detail .metas {
   display: flex;
   gap: 0.5rem;
-  /* color: var(--bs-secondary); */
+  /* color: var(--app-secondary); */
   /* font-size: 14px; */
 }
 
@@ -96,9 +96,9 @@
 }
 
 .portfolio-item-2 .stacks .stack {
-  /* background-color: var(--bs-light); */
+  /* background-color: var(--app-light); */
   background-color: white;
-  border: 1px solid rgba(var(--bs-secondary-rgb), 0.25);
+  border: 1px solid rgba(var(--app-secondary-rgb), 0.25);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -29,7 +29,6 @@ import { capitalize } from '@/utils/change-case';
 
 import { useCustomMediaQuery } from '../(hooks)/use-custom-media-query';
 import { RevealGroup, RevealItem } from './motion/reveal';
-import { CustomMantineProvider } from './provider/mantine-provider';
 import { TextAnimation } from './text-animation/text-animation';
 
 const features: { Icon: Icon; title: string }[] = [
@@ -38,7 +37,7 @@ const features: { Icon: Icon; title: string }[] = [
   { Icon: IconServer, title: 'Database' },
   { Icon: IconBrush, title: 'Web Design' },
 ];
-const Hero2Content = () => {
+export const Hero2 = () => {
   const theme = useMantineTheme();
   const { t } = useTranslation();
   const { isDesktop } = useCustomMediaQuery();
@@ -172,13 +171,5 @@ const Hero2Content = () => {
         </RevealGroup>
       </Container>
     </Box>
-  );
-};
-
-export const Hero2 = () => {
-  return (
-    <CustomMantineProvider>
-      <Hero2Content />
-    </CustomMantineProvider>
   );
 };

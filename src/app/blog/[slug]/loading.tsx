@@ -1,140 +1,73 @@
 'use client';
-
-import { Placeholder } from 'react-bootstrap';
-
-export default () => {
+import { Box, Container, Grid, Group, Skeleton } from '@mantine/core';
+import { IconNews, IconShare } from '@tabler/icons-react';
+export default function BlogDetailLoading() {
   return (
     <div className='blog-detail section doodle-background loading'>
-      <div className='container'>
-        <div className='row mb-5'>
-          <div className='col-xl-8 col-lg-9'>
-            <Placeholder animation='glow'>
-              <Placeholder
-                className='blog-detail-title-placeholder'
-                style={{
-                  height: '32px',
-                  borderRadius: '.5rem',
-                  marginBottom: '.5rem',
-                }}
-                lg={12}
-                xs={12}
-              />
-              <Placeholder
-                className='blog-detail-title-placeholder'
-                style={{
-                  height: '32px',
-                  borderRadius: '.5rem',
-                  marginBottom: '1rem',
-                }}
-                lg={7}
-                xs={7}
-              />
-              <div
-                className='blog-detail-meta-placeholder'
-                style={{ marginBottom: '1rem' }}
-              >
-                {[...Array(2)].map((_, index) => (
-                  <div
-                    key={index}
-                    style={{
-                      marginRight: '1.5rem',
-                      display: 'inline-block',
-                    }}
-                  >
-                    <Placeholder
-                      style={{
-                        height: '24px',
-                        width: '24px',
-                        borderRadius: '50%',
-                        marginRight: '.5rem',
-                      }}
-                    />
-                    <Placeholder
-                      style={{
-                        height: '24px',
-                        width: '200px',
-                      }}
-                    />
-                  </div>
-                ))}
-              </div>
-              <Placeholder
-                className='blog-detail-feature-image'
-                style={{
-                  height: '498px',
-                  width: '100%',
-                  borderRadius: '.75rem',
-                  marginBottom: '2rem',
-                }}
-              />
-              {[...Array(3)].map((_, index) => (
-                <div key={index} style={{ marginBottom: '2rem' }}>
-                  {[...Array(5)].map((_, index, array) => (
-                    <Placeholder
-                      key={index}
-                      style={{
-                        heigth: '18px',
-                        display: 'inline-block',
-                        marginRight: '5px',
-                        marginBottom: '5px',
-                      }}
-                      lg={index === array.length - 1 ? 9 : 12}
-                      xs={index === array.length - 1 ? 9 : 12}
-                    />
-                  ))}
-                </div>
+      <Container size='xl' px='0.75rem'>
+        <Grid columnGap='1.5rem' rowGap={0} mb='3rem'>
+          <Grid.Col span={{ base: 12, md: 9, lg: 8 }}>
+            <Skeleton height={32} radius='md' mb='xs' />
+            <Skeleton height={32} width='58%' radius='md' mb='md' />
+            <Group gap='1.5rem' mb='md'>
+              {[...Array(2)].map((_, index) => (
+                <Group key={index} gap='xs'>
+                  <Skeleton height={24} circle />
+                  <Skeleton height={24} width={200} />
+                </Group>
               ))}
-            </Placeholder>
-          </div>
-          <div className='col-xl-3 offset-xl-1 col-lg-3 blog-sidebar'>
-            <div className='blog-detail-share box-container mb-3'>
+            </Group>
+            <Skeleton
+              className='blog-detail-feature-image'
+              height={498}
+              radius='lg'
+              mb='2rem'
+            />
+            {[...Array(3)].map((_, paragraph) => (
+              <Box key={paragraph} mb='2rem'>
+                {[...Array(5)].map((_, line, lines) => (
+                  <Skeleton
+                    key={line}
+                    height={18}
+                    width={line === lines.length - 1 ? '75%' : '100%'}
+                    mb={5}
+                  />
+                ))}
+              </Box>
+            ))}
+          </Grid.Col>
+          <Grid.Col
+            span={{ base: 12, md: 3 }}
+            offset={{ lg: 1 }}
+            className='blog-sidebar'
+          >
+            <div className='blog-detail-share box-container'>
               <h5 className='box-container-title'>
-                <i className='bi bi-share'></i>
+                <IconShare />
                 <span>Share</span>
               </h5>
-              <div className='blog-detail-share-items'>
-                <Placeholder animation='glow'>
-                  {[...Array(6)].map((_, index) => (
-                    <Placeholder
-                      key={index}
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        marginRight: '.5rem',
-                        marginBottom: '.5rem',
-                      }}
-                    />
-                  ))}
-                </Placeholder>
-              </div>
+              <Group gap='0.4rem'>
+                {[...Array(6)].map((_, index) => (
+                  <Skeleton key={index} height={36} width={36} radius='md' />
+                ))}
+              </Group>
             </div>
-            <div className='blog-detail-latest box-container mb-3'>
+            <div className='blog-detail-latest box-container'>
               <h5 className='box-container-title'>
-                <i className='bi bi-newspaper'></i>
+                <IconNews />
                 <span>Latest Blog</span>
               </h5>
-              <div className='blog-detail-latest-items'>
-                {[...Array(2)].map((_, index) => (
-                  <Placeholder
-                    animation='glow'
-                    className='blog-detail-latest-item'
-                    key={index}
-                  >
-                    <Placeholder className='blog-detail-latest-item-img' />
-                    <div
-                      className='blog-detail-latest-item-text'
-                      style={{ minWidth: '160px' }}
-                    >
-                      <Placeholder style={{ width: '90%', height: '24px' }} />
-                      <Placeholder style={{ width: '50%', height: '18px' }} />
-                    </div>
-                  </Placeholder>
-                ))}
-              </div>
+              {[...Array(2)].map((_, index) => (
+                <Box key={index} mb='md'>
+                  <Skeleton height={120} radius='md' mb='xs' />
+                  <Skeleton height={20} width='90%' mb={6} />
+                  <Skeleton height={16} width='50%' />
+                </Box>
+              ))}
             </div>
-          </div>
-        </div>
-      </div>
+          </Grid.Col>
+        </Grid>
+      </Container>
     </div>
   );
-};
+}

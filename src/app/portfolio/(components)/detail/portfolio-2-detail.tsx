@@ -1,5 +1,11 @@
 'use client';
 
+import { Button, Grid } from '@mantine/core';
+import {
+  IconExternalLink,
+  IconMaximize,
+  IconSquareCheckFilled,
+} from '@tabler/icons-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
@@ -39,21 +45,22 @@ const Portfolio2Detail = ({ portfolio }: { portfolio: Portfolio }) => {
   const [showFullscreenCarousel, setShowFullscreenCarousel] = useState(false);
 
   return (
-    <div className={`${styles.portfolio} row`}>
-      <div className={`${styles.images} col-md-6 col-12`}>
+    <Grid className={styles.portfolio} columnGap='1.5rem' rowGap={0}>
+      <Grid.Col span={{ base: 12, sm: 6 }} className={styles.images}>
         <CustomCarousel
           images={images}
           loading='eager'
           activeIndex={carouselActiveIndex}
           setActiveIndex={setCarouselActiveIndex}
           action={
-            <div
-              className={`${styles['btn-fullscreen']} d-flex gap-1`}
+            <button
+              type='button'
+              className={styles['btn-fullscreen']}
               onClick={() => setShowFullscreenCarousel(true)}
             >
-              <i className='bi bi-fullscreen'></i>
+              <IconMaximize size={14} />
               <span>{t('show')}</span>
-            </div>
+            </button>
           }
         />
         {showFullscreenCarousel && (
@@ -64,8 +71,8 @@ const Portfolio2Detail = ({ portfolio }: { portfolio: Portfolio }) => {
             onClose={() => setShowFullscreenCarousel(false)}
           />
         )}
-      </div>
-      <div className={`${styles.detail} col-md-6 col-12`}>
+      </Grid.Col>
+      <Grid.Col span={{ base: 12, sm: 6 }} className={styles.detail}>
         <h3 className={styles.title}>{title}</h3>
         <div className={styles.metas}>
           <MetaBadge text={year} />
@@ -100,7 +107,7 @@ const Portfolio2Detail = ({ portfolio }: { portfolio: Portfolio }) => {
               {challenges.map((challenge, index) => {
                 return (
                   <div key={index} className={styles.challenge}>
-                    <i className='bi bi-check-square-fill'></i>
+                    <IconSquareCheckFilled size={16} />
                     <span
                       dangerouslySetInnerHTML={{
                         __html:
@@ -142,20 +149,20 @@ const Portfolio2Detail = ({ portfolio }: { portfolio: Portfolio }) => {
         )}
         <div className={styles.button}>
           {href && (
-            <Link
+            <Button
+              component={Link}
               href={href}
               target='_blank'
               rel='noopener noreferrer'
-              style={{ borderRadius: '0.5rem' }}
-              className='btn btn-md btn-primary d-inline-flex gap-2 p-2 px-3'
+              radius='md'
+              rightSection={<IconExternalLink size='1em' />}
             >
-              <span>{capitalizeEachWord(t('visit-website'))}</span>
-              <i className='bi bi-box-arrow-up-right' />
-            </Link>
+              {capitalizeEachWord(t('visit-website'))}
+            </Button>
           )}
         </div>
-      </div>
-    </div>
+      </Grid.Col>
+    </Grid>
   );
 };
 

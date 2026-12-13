@@ -1,5 +1,7 @@
 'use client';
 
+import { Box } from '@mantine/core';
+import { IconCalendarWeek, IconStopwatch } from '@tabler/icons-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo } from 'react';
@@ -56,13 +58,13 @@ const BlogItem = ({ blog }: { blog: Blog }) => {
             </div>
           )}
           <div className='blog-created-at'>
-            <i className='bi bi-calendar4-week'></i>
+            <IconCalendarWeek />
             {renderTimestamp(blog.publishedAt!)}
           </div>
-          <div className='blog-min-read d-none d-lg-block'>
-            <i className='bi bi-stopwatch'></i>
+          <Box className='blog-min-read' visibleFrom='md'>
+            <IconStopwatch />
             {minutesRead} {t('minutes-read')}
-          </div>
+          </Box>
         </div>
         <div
           className='blog-desc'
@@ -72,10 +74,10 @@ const BlogItem = ({ blog }: { blog: Blog }) => {
             }),
           }}
         />
-        <div className='blog-min-read text-secondary d-block d-lg-none mb-3'>
-          <i className='bi bi-stopwatch me-2'></i>
+        <Box className='blog-min-read' hiddenFrom='md' c='dimmed' mb='md'>
+          <IconStopwatch />
           {minutesRead} {t('minutes-read')}
-        </div>
+        </Box>
         <div className='blog-tags'>
           {blog.tags?.slice(0, 3).map((tag, index) => (
             <span key={index} className='blog-tag'>

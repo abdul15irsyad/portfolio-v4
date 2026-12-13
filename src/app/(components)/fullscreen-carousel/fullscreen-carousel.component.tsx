@@ -1,9 +1,11 @@
+'use client';
 import './fullscreen-carouse.css';
 
+import { Carousel } from '@mantine/carousel';
+import { Container } from '@mantine/core';
+import { IconChevronLeft, IconChevronRight, IconX } from '@tabler/icons-react';
 import Image from 'next/image';
 import { useEffect } from 'react';
-import { Carousel } from 'react-bootstrap';
-
 interface Props {
   images: {
     src: string;
@@ -13,7 +15,6 @@ interface Props {
   defaultActiveIndex?: number;
   onClose: () => void;
 }
-
 export const FullscreenCarousel = ({
   images,
   title,
@@ -22,41 +23,61 @@ export const FullscreenCarousel = ({
 }: Props) => {
   useEffect(() => {
     document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, []);
-
+  }, [onClose]);
+  const hasMany = images.length > 1;
   return (
-    <div className='fullscreen-carousel'>
-      <div className='container text-center'>
+    <div className='fullscreen-carousel' role='dialog' aria-modal='true'>
+      <Container size='xl' px='0.75rem' w='100%' ta='center'>
         {title && <h2 className='title'>{title}</h2>}
         <Carousel
-          prevIcon={<i className='bi bi-chevron-left'></i>}
-          nextIcon={<i className='bi bi-chevron-right'></i>}
-          interval={null}
-          // indicators={true}
-          defaultActiveIndex={defaultActiveIndex}
+          classNames={{
+            slide: 'fullscreen-carousel-slide',
+            control: 'fullscreen-carousel-control',
+            controls: 'fullscreen-carousel-controls',
+            indicators: 'fullscreen-carousel-indicators',
+            indicator: 'fullscreen-carousel-indicator',
+          }}
+          initialSlide={defaultActiveIndex ?? 0}
+          emblaOptions={{ loop: hasMany }}
+          withControls={hasMany}
+          withIndicators={hasMany}
+          controlSize={40}
+          previousControlIcon={<IconChevronLeft size={40} />}
+          nextControlIcon={<IconChevronRight size={40} />}
+          previousControlProps={{ 'aria-label': 'previous image' }}
+          nextControlProps={{ 'aria-label': 'next image' }}
         >
-          {images.map(({ src, alt }, index) => (
-            <Carousel.Item key={index}>
-              <div className={'img-wrapper'}>
-                {/* <div className="overlay"></div> */}
+          {images.map(({ src, alt }) => (
+            <Carousel.Slide key={src}>
+              <div className='img-wrapper'>
                 <Image
                   src={src}
                   alt={alt}
                   width={1080}
                   height={1080}
-                  loading={'eager'}
+                  loading='eager'
                 />
               </div>
-            </Carousel.Item>
+            </Carousel.Slide>
           ))}
         </Carousel>
-        <div className={'btn-close'} onClick={onClose}>
-          <i className='bi bi-x-lg'></i>
-        </div>
-      </div>
+        <button
+          type='button'
+          className='fullscreen-carousel-close'
+          aria-label='close'
+          onClick={onClose}
+        >
+          <IconX size={20} />
+        </button>
+      </Container>
     </div>
   );
 };

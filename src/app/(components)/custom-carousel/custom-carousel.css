@@ -1,76 +1,56 @@
-/* carousel */
-.custom-carousel {
-  position: relative;
-}
-.custom-carousel .carousel-item {
+/* custom carousel (portfolio detail), built on @mantine/carousel */
+.custom-carousel .custom-carousel-slide {
   padding: 0 2rem;
-  overflow: hidden;
-  position: relative;
 }
-
-.custom-carousel .carousel-item .img-wrapper {
-  background-color: var(--bs-light);
+.custom-carousel .img-wrapper {
+  background-color: var(--app-light);
   width: 100%;
   border-radius: 0.75rem;
   overflow: hidden;
   position: relative;
-  border: 1px solid rgba(var(--bs-secondary-rgb), 0.2);
+  border: 1px solid rgba(var(--app-secondary-rgb), 0.2);
 }
-
-/* .custom-carousel .carousel-item .img-wrapper .overlay{
-  background: linear-gradient(to bottom, rgba(0,0,0,0) 70%, rgb(85, 85, 85) 95%);
-  border-radius: 1rem;
-  position: absolute;
-  margin: 0 1rem;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-} */
-.custom-carousel .carousel-item .img-wrapper img {
+.custom-carousel .img-wrapper img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
 }
-
-.custom-carousel .carousel-indicators {
-  margin: 0 0 -2.5rem 0;
+.custom-carousel .custom-carousel-control {
+  min-width: 2rem;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: var(--app-primary);
+  opacity: 0.5;
 }
-
-.custom-carousel .carousel-indicators button {
+.custom-carousel .custom-carousel-control:hover {
+  opacity: 1;
+}
+.custom-carousel .custom-carousel-indicators {
+  bottom: -1.75rem;
+}
+.custom-carousel .custom-carousel-indicator {
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 100%;
-  background-color: var(--bs-primary);
+  box-shadow: none;
+  background-color: var(--app-primary);
+  opacity: 0.5;
 }
-
-.custom-carousel .carousel-control-prev,
-.custom-carousel .carousel-control-next {
-  width: 0.5rem;
+.custom-carousel .custom-carousel-indicator[data-active] {
+  opacity: 1;
 }
-
-.custom-carousel .carousel-control-prev i,
-.custom-carousel .carousel-control-next i {
-  color: var(--bs-primary);
-  font-size: 1.5rem;
-}
-
 @media (max-width: 991px) {
   .custom-carousel {
     margin-bottom: 1.5rem;
   }
-
-  .custom-carousel .carousel-item {
+  .custom-carousel .custom-carousel-slide {
     padding: 0;
   }
-
-  .custom-carousel .carousel-control-prev,
-  .custom-carousel .carousel-control-next {
+  .custom-carousel .custom-carousel-control {
     display: none;
   }
-
-  /* .custom-carousel .carousel-indicators {
-    display: none;
-  } */
 }

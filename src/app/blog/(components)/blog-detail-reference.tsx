@@ -39,10 +39,8 @@ export const BlogDetailReferences = ({
           )}
           <div className={styles.text}>
             <h6>{reference?.title}</h6>
-            <p className={`${styles.url} mb-1 text-muted`}>{reference?.url}</p>
-            <p className={`${styles.desc} mb-0 text-muted`}>
-              {reference?.desc}
-            </p>
+            <p className={styles.url}>{reference?.url}</p>
+            <p className={styles.desc}>{reference?.desc}</p>
           </div>
         </Link>
       ))}

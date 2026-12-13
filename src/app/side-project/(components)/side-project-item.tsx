@@ -1,8 +1,9 @@
 'use client';
 
+import { Tooltip } from '@mantine/core';
+import { IconExternalLink } from '@tabler/icons-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { OverlayTrigger, Tooltip } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 
 import { SideProject } from '@/types/side-project.type';
@@ -32,10 +33,10 @@ export const SideProjectItem = ({
                 href={href}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='btn btn-sm btn-open'
+                className='btn-open'
               >
-                {capitalize(t('see'))}{' '}
-                <i className='bi bi-box-arrow-up-right ms-2'></i>
+                {capitalize(t('see'))}
+                <IconExternalLink size={14} />
               </Link>
             </div>
             <Image
@@ -69,15 +70,11 @@ export const SideProjectItem = ({
         <p>{desc}</p>
         <div className='side-project-stacks'>
           {stacks.map(({ icon, label }, index) => (
-            <OverlayTrigger
-              key={index}
-              overlay={<Tooltip id={`tooltip-${index}`}>{label}</Tooltip>}
-              placement='bottom'
-            >
+            <Tooltip key={index} label={label} position='bottom' withArrow>
               <div className='side-project-stack'>
                 <Image src={icon} alt={label} width={100} height={100} />
               </div>
-            </OverlayTrigger>
+            </Tooltip>
           ))}
         </div>
       </div>

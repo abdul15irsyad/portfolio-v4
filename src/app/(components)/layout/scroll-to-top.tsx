@@ -1,4 +1,5 @@
 'use client';
+import { IconChevronUp } from '@tabler/icons-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 
@@ -30,7 +31,7 @@ export const ScrollToTop = () => {
           transition={{ duration: 0.2, ease: EASE_OUT }}
         >
           <div className={styles['button-scroll-to-top']}>
-            <i className='bi bi-chevron-up'></i>
+            <IconChevronUp size={24} />
           </div>
         </motion.div>
       )}

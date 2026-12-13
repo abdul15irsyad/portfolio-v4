@@ -1,13 +1,39 @@
 'use client';
 
+import { Tooltip } from '@mantine/core';
+import {
+  Icon,
+  IconBrandFacebook,
+  IconBrandLinkedin,
+  IconBrandTelegram,
+  IconBrandThreads,
+  IconBrandWhatsapp,
+  IconBrandX,
+  IconCheck,
+  IconClipboard,
+  IconShare,
+} from '@tabler/icons-react';
 import Link from 'next/link';
 import { useState } from 'react';
-import { OverlayTrigger, Tooltip } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 
 import { BASE_URL } from '@/app/(configs)/app.config';
 import { capitalizeEachWord } from '@/utils/change-case';
 
+const ICONS: Record<string, Icon> = {
+  clipboard: IconClipboard,
+  linkedin: IconBrandLinkedin,
+  whatsapp: IconBrandWhatsapp,
+  facebook: IconBrandFacebook,
+  'twitter-x': IconBrandX,
+  telegram: IconBrandTelegram,
+  threads: IconBrandThreads,
+  share: IconShare,
+};
+const ShareIcon = ({ name }: { name: string }) => {
+  const Component = ICONS[name];
+  return Component ? <Component size={16} /> : null;
+};
 const BlogShare = ({
   url,
   title,
@@ -80,23 +106,24 @@ const BlogShare = ({
 
   return links.map((link, index) => {
     return link.type === 'copy-link' ? (
-      <OverlayTrigger
+      <Tooltip
         key={index}
-        overlay={<Tooltip>{capitalizeEachWord(t('link-copied'))}</Tooltip>}
-        placement='bottom'
-        show={copied}
+        label={capitalizeEachWord(t('link-copied'))}
+        position='bottom'
+        opened={copied}
+        withArrow
       >
         <button
-          key={index}
           type='button'
+          aria-label='copy link'
           className={`blog-detail-share-item ${link.icon}`}
           onClick={copyToClipboard}
           disabled={copied}
           style={{ cursor: !copied ? 'pointer' : 'default' }}
         >
-          <i className={`bi bi-${copied ? 'check2' : 'clipboard'}`}></i>
+          {copied ? <IconCheck size={16} /> : <IconClipboard size={16} />}
         </button>
-      </OverlayTrigger>
+      </Tooltip>
     ) : link.type === 'share' ? (
       <button
         key={index}
@@ -112,7 +139,7 @@ const BlogShare = ({
           await navigator?.share?.(shareData);
         }}
       >
-        <i className={`bi bi-${link.icon}`}></i>
+        <ShareIcon name={link.icon} />
       </button>
     ) : (
       <Link
@@ -121,8 +148,9 @@ const BlogShare = ({
         target='_blank'
         rel='noopener noreferrer'
         className={`blog-detail-share-item ${link.icon}`}
+        aria-label={`share to ${link.icon}`}
       >
-        <i className={`bi bi-${link.icon}`}></i>
+        <ShareIcon name={link.icon} />
       </Link>
     );
   });

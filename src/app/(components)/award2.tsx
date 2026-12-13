@@ -19,9 +19,8 @@ import { capitalizeEachWord } from '@/utils/change-case';
 
 import { useCustomMediaQuery } from '../(hooks)/use-custom-media-query';
 import { Reveal } from './motion/reveal';
-import { CustomMantineProvider } from './provider/mantine-provider';
 
-const Award2Content = () => {
+export const Award2 = () => {
   const theme = useMantineTheme();
   const { t } = useTranslation();
   const { isDesktop } = useCustomMediaQuery();
@@ -87,13 +86,5 @@ const Award2Content = () => {
         </Stack>
       </Container>
     </Box>
-  );
-};
-
-export const Award2 = () => {
-  return (
-    <CustomMantineProvider>
-      <Award2Content />
-    </CustomMantineProvider>
   );
 };

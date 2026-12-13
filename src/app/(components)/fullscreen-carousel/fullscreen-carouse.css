@@ -21,55 +21,49 @@
   border-radius: 0.75rem;
 }
 
-.fullscreen-carousel .carousel-item {
+.fullscreen-carousel .fullscreen-carousel-slide {
   padding: 0 1rem;
-  overflow: hidden;
-  position: relative;
 }
-
 .fullscreen-carousel .img-wrapper {
   margin: 0 auto;
   text-align: center;
 }
-
 .fullscreen-carousel .img-wrapper img {
   height: 90% !important;
   width: 90% !important;
   object-fit: contain !important;
   aspect-ratio: unset !important;
   border-radius: 0.5rem;
+  user-select: none;
+  -webkit-user-drag: none;
 }
-
-.fullscreen-carousel .carousel-indicators {
-  margin: 0 0 -2.5rem 0;
+.fullscreen-carousel .fullscreen-carousel-controls {
+  left: -1.5rem;
+  right: -1.5rem;
+}
+.fullscreen-carousel .fullscreen-carousel-control {
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: white;
+  opacity: 0.5;
+}
+.fullscreen-carousel .fullscreen-carousel-control:hover {
+  opacity: 1;
+}
+.fullscreen-carousel .fullscreen-carousel-indicators {
+  bottom: -2rem;
   display: none;
 }
-
-.fullscreen-carousel .carousel-indicators button {
+.fullscreen-carousel .fullscreen-carousel-indicator {
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 100%;
   background-color: white;
 }
-
-.fullscreen-carousel .carousel-control-prev {
-  left: -1.5rem;
-}
-.fullscreen-carousel .carousel-control-next {
-  right: -1.51rem;
-}
-.fullscreen-carousel .carousel-control-prev,
-.fullscreen-carousel .carousel-control-next {
-  width: 0.5rem;
-}
-
-.fullscreen-carousel .carousel-control-prev i,
-.fullscreen-carousel .carousel-control-next i {
-  color: white;
-  font-size: 2.5rem;
-}
-
-.fullscreen-carousel .btn-close {
+.fullscreen-carousel .fullscreen-carousel-close {
+  border: 0;
+  padding: 0;
   position: fixed;
   top: 1rem;
   right: 1rem;
@@ -86,21 +80,17 @@
 }
 
 @media screen and (max-width: 767px) {
-  .fullscreen-carousel .carousel-item {
+  .fullscreen-carousel .fullscreen-carousel-slide {
     padding: 0 0.5rem;
   }
-
   .fullscreen-carousel .img-wrapper img {
     height: 100% !important;
     width: 100% !important;
   }
-
-  .fullscreen-carousel .carousel-indicators {
+  .fullscreen-carousel .fullscreen-carousel-indicators {
     display: flex;
   }
-
-  .fullscreen-carousel .carousel-control-prev,
-  .fullscreen-carousel .carousel-control-next {
+  .fullscreen-carousel .fullscreen-carousel-controls {
     display: none;
   }
 }

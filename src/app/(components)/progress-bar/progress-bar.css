@@ -1,7 +1,7 @@
 /* Make clicks pass-through */
 :root {
   /* --nprogress-color: #29d; */
-  --nprogress-color: var(--bs-primary);
+  --nprogress-color: var(--app-primary);
 }
 
 #nprogress {

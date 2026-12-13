@@ -1,5 +1,6 @@
 'use client';
 
+import { IconNews, IconShare } from '@tabler/icons-react';
 import dayjs from 'dayjs';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -22,18 +23,18 @@ export const BlogDetailSidebar = ({
   const url = `/blog/${blog.slug}`;
   return (
     <>
-      <div className='blog-detail-share box-container mb-3'>
+      <div className='blog-detail-share box-container'>
         <h5 className='box-container-title'>
-          <i className='bi bi-share'></i>
+          <IconShare />
           <span>{capitalize(t('share'))}</span>
         </h5>
         <div className='blog-detail-share-items'>
           <BlogShare title={blog.title} url={url} tags={blog.tags} />
         </div>
       </div>
-      <div className='blog-detail-latest box-container mb-3'>
+      <div className='blog-detail-latest box-container'>
         <h5 className='box-container-title'>
-          <i className='bi bi-newspaper'></i>
+          <IconNews />
           <span>{capitalizeEachWord(t('latest-blog'))}</span>
         </h5>
         <div className='blog-detail-latest-items'>

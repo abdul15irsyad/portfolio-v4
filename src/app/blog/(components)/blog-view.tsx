@@ -1,5 +1,7 @@
 'use client';
 
+import { Container, Grid, Text } from '@mantine/core';
+import { IconChevronDown, IconTags } from '@tabler/icons-react';
 import { motion } from 'motion/react';
 import { useQueryState } from 'nuqs';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -86,22 +88,20 @@ export const BlogView = ({ blogs, tags }: BlogViewProps) => {
   return (
     <>
       <div className='blog section doodle-background'>
-        <div className='container'>
-          <div className='row header'>
-            <div className='col'>
-              <SectionTitle
-                title={capitalizeEachWord(t('blog'))}
-                subTitle={t('blog-desc')}
-              />
-              <SearchBar
-                search={search}
-                setSearch={setSearch}
-                setQuerySearch={handleSetQuerySearch}
-              />
-            </div>
+        <Container size='xl' px='0.75rem'>
+          <div className='header'>
+            <SectionTitle
+              title={capitalizeEachWord(t('blog'))}
+              subTitle={t('blog-desc')}
+            />
+            <SearchBar
+              search={search}
+              setSearch={setSearch}
+              setQuerySearch={handleSetQuerySearch}
+            />
           </div>
-          <div className='row'>
-            <div className='col-xl-9 col-12'>
+          <Grid columnGap='1.5rem' rowGap={{ base: '6rem', lg: 0 }}>
+            <Grid.Col span={{ base: 12, lg: 9 }}>
               {(querySearch || tag) && (
                 <div className='blog-filter'>
                   <div className='blog-filter-text'>
@@ -147,8 +147,8 @@ export const BlogView = ({ blogs, tags }: BlogViewProps) => {
                   </div>
                 </>
               )}
-            </div>
-            <div className='col-xl-3 col-12 blog-sidebar'>
+            </Grid.Col>
+            <Grid.Col span={{ base: 12, lg: 3 }} className='blog-sidebar'>
               <motion.div
                 ref={tagsRef}
                 className={`all-tags box-container ${isTagsExpand ? 'expand' : ''}`}
@@ -163,15 +163,19 @@ export const BlogView = ({ blogs, tags }: BlogViewProps) => {
               >
                 {canCollapseTags && (
                   <div className='overlay'>
-                    <i
-                      className='bi bi-chevron-down'
-                      title={`${isTagsExpand ? 'collapse' : 'expand'}`}
+                    <button
+                      type='button'
+                      title={isTagsExpand ? 'collapse' : 'expand'}
+                      aria-label={isTagsExpand ? 'collapse' : 'expand'}
+                      aria-expanded={isTagsExpand}
                       onClick={() => setIsTagsExpand(!isTagsExpand)}
-                    ></i>
+                    >
+                      <IconChevronDown size={20} />
+                    </button>
                   </div>
                 )}
                 <h5 className='all-tags-title box-container-title'>
-                  <i className='bi bi-tags'></i>
+                  <IconTags />
                   <span>{capitalize(t('tags'))}</span>
                 </h5>
                 {tags.length > 0 ? (
@@ -188,15 +192,15 @@ export const BlogView = ({ blogs, tags }: BlogViewProps) => {
                     ))}
                   </div>
                 ) : (
-                  <div className='text-center text-secondary'>
+                  <Text ta='center' c='dimmed'>
                     {capitalizeEachWord(t('no-tag'))}
-                  </div>
+                  </Text>
                 )}
               </motion.div>
               <Donate />
-            </div>
-          </div>
-        </div>
+            </Grid.Col>
+          </Grid>
+        </Container>
       </div>
     </>
   );

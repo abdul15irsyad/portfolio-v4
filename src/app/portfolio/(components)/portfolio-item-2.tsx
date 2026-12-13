@@ -1,8 +1,8 @@
 'use client';
 
+import { Box, Group, Tooltip } from '@mantine/core';
 import Image from 'next/image';
 import Link from 'next/link';
-import { OverlayTrigger, Tooltip } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import sanitize from 'sanitize-html';
 
@@ -30,7 +30,7 @@ const PortfolioItem2 = ({
     ({ lang }) => lang === i18n.language,
   )?.desc;
   return (
-    <div className={`${styles['portfolio-item-2']} align-items-center`}>
+    <div className={styles['portfolio-item-2']}>
       <div className={styles['image-container']}>
         <Link href={`/portfolio/${slug}`} prefetch={false}>
           <div className={`${styles.image}`}>
@@ -55,7 +55,7 @@ const PortfolioItem2 = ({
         )}
       </div>
       <div className={`${styles.detail}`}>
-        <div className='d-flex justify-content-between align-items-center mb-2'>
+        <Group justify='space-between' align='center' wrap='nowrap' mb='xs'>
           <div className={`${styles.metas}`}>
             <MetaBadge text={year} />
             <MetaBadge
@@ -65,18 +65,14 @@ const PortfolioItem2 = ({
           </div>
           <div className={`${styles.stacks}`}>
             {stacks.map(({ icon, label }, index) => (
-              <OverlayTrigger
-                key={index}
-                overlay={<Tooltip id={`tooltip-${index}`}>{label}</Tooltip>}
-                placement='top'
-              >
-                <div className={`${styles.stack}`}>
+              <Tooltip key={index} label={label} position='top' withArrow>
+                <div className={styles.stack}>
                   <Image src={icon} alt={label} width={28} height={28} />
                 </div>
-              </OverlayTrigger>
+              </Tooltip>
             ))}
           </div>
-        </div>
+        </Group>
         <h3 className={`${styles.title}`}>
           <Link href={`/portfolio/${slug}`} prefetch={false}>
             {title}
@@ -90,24 +86,21 @@ const PortfolioItem2 = ({
         />
       </div>
       {teams && teams?.length > 0 && (
-        <OverlayTrigger
-          placement='top'
-          trigger={['focus', 'hover']}
-          overlay={
-            <Tooltip>
-              {teams?.length} {t('other-contributor')}
-            </Tooltip>
-          }
+        <Tooltip
+          label={`${teams?.length} ${t('other-contributor')}`}
+          position='top'
+          withArrow
+          events={{ hover: true, focus: true, touch: false }}
         >
-          <div className='d-inline-block'>
+          <Box display='inline-block'>
             <Avatars
               users={teams?.map(({ user }) => ({
                 alt: user!.name!,
                 imageUrl: user?.photo?.url,
               }))}
             />
-          </div>
-        </OverlayTrigger>
+          </Box>
+        </Tooltip>
       )}
     </div>
   );
