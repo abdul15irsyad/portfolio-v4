@@ -6,7 +6,7 @@ import { PaginationParam } from '@/types/pagination.type';
 
 export const createContactMe = async (data: {
   name: string;
-  address?: string;
+  address?: string | null;
   message: string;
 }) => {
   return await prisma.contactMe.create({

@@ -25,7 +25,7 @@ export const extractSeoData = async (url: string) => {
     };
 
     return data;
-  } catch (error: any) {
+  } catch (error) {
     handleError(error);
     return { url };
   }

@@ -17,8 +17,8 @@ export const useCapture = () => {
         const file = new File([blob], filename, { type: 'image/png' });
 
         return { file, imageUrl };
-      } catch (err: any) {
-        throw err?.message ?? 'something went wrong';
+      } catch (err) {
+        throw err instanceof Error ? err.message : 'something went wrong';
       } finally {
         setIsLoading(false);
       }

@@ -43,3 +43,6 @@ public/sitemap*.xml
 
 # prisma generated
 src/prisma/generated
+
+# ai folder
+.kiro

@@ -61,7 +61,10 @@ export const ProgressBar = () => {
     const originalPushState = history.pushState;
     history.pushState = function (...args) {
       nProgress.done();
-      return originalPushState.apply(this, args as any);
+      return originalPushState.apply(
+        this,
+        args as Parameters<typeof history.pushState>,
+      );
     };
 
     return () => {

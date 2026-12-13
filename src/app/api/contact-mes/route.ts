@@ -4,12 +4,15 @@ import { EXPERIMENTAL } from '@/app/(configs)/app.config';
 import { rateLimit } from '@/app/(middlewares)/rate-limit.middleware';
 import { cache } from '@/lib/redis/redis.util';
 import {
+  createContactMeSchema,
+  toValidationErrors,
+} from '@/services/contact-me.schema';
+import {
   createContactMe,
   getContactMeWithPagination,
 } from '@/services/contact-me.service';
 import { handleError } from '@/utils/error.util';
-import { cleanNull } from '@/utils/object.util';
-import { isNotEmpty } from '@/utils/validation.util';
+import { getClientIp, parsePaginationQuery } from '@/utils/request.util';
 
 import { notfound } from '../notfound.util';
 
@@ -20,22 +23,19 @@ export const GET = async (request: NextRequest) => {
     if (!EXPERIMENTAL) {
       return notfound();
     }
-    const searchParams = request.nextUrl.searchParams;
-    const search = searchParams.get('search');
-    const page = searchParams.get('page') ? +searchParams.get('page')! : 1;
-    const limit = searchParams.get('limit') ? +searchParams.get('limit')! : 10;
-
+    const { page, limit, search } = parsePaginationQuery(
+      request.nextUrl.searchParams,
+    );
     const findOptions = {
-      page: page ?? undefined,
-      limit: limit ?? undefined,
-      search: search ?? undefined,
+      page,
+      limit,
+      search,
       isApproved: true,
       orderBy: 'approvedAt',
       orderDir: 'desc' as const,
     };
-
     const { data, totalAllData } = await cache(
-      `contact-mes:${JSON.stringify(cleanNull(findOptions))}`,
+      `contact-mes:${page}:${limit}:${search ?? ''}`,
       () => getContactMeWithPagination(findOptions),
     );
 
@@ -43,11 +43,7 @@ export const GET = async (request: NextRequest) => {
       message: 'get contact mes',
       meta: {
         currentPage: page,
-        totalPage: limit
-          ? Math.ceil(totalAllData / limit)
-          : data.length > 0
-            ? 1
-            : null,
+        totalPage: Math.ceil(totalAllData / limit),
         totalData: data.length,
         totalAllData,
       },
@@ -68,42 +64,28 @@ export const POST = async (req: NextRequest) => {
   try {
     if (!EXPERIMENTAL) return notfound();
 
-    const data = await req.json();
-
-    // validate input
-    const validationErrors: {
-      field: string;
-      code: string;
-      message: string;
-    }[] = [];
-    for (const item of Object.entries(data)) {
-      if (['name', 'message'].includes(item[0]) && !isNotEmpty(item[1])) {
-        validationErrors.push({
-          field: item[0],
-          code: 'REQUIRED',
-          message: 'field is required',
-        });
-      } else if ((item[1] as string)?.length > 255) {
-        validationErrors.push({
-          field: item[0],
-          code: 'MAX',
-          message: 'no more than 255 characters',
-        });
-      }
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json(
+        { message: 'bad request', code: 'INVALID_JSON' },
+        { status: 400 },
+      );
     }
-    if (validationErrors.length > 0) {
+    const parsed = createContactMeSchema.safeParse(body);
+    if (!parsed.success) {
       return NextResponse.json(
         {
           message: 'bad request',
           code: 'VALIDATION_ERROR',
-          errors: validationErrors,
+          errors: toValidationErrors(parsed.error),
         },
         { status: 400 },
       );
     }
-
     // rate limit
-    const ip = req.headers.get('x-forwarded-for') ?? 'localhost';
+    const ip = getClientIp(req);
     const { ok, options } = await rateLimit({
       ip,
       feature: 'create-contact-me',
@@ -122,14 +104,7 @@ export const POST = async (req: NextRequest) => {
       return response;
     }
 
-    const newContactMe = await createContactMe({
-      name: data?.name,
-      address: isNotEmpty(data?.address) ? data.address : null,
-      message: data?.message,
-    });
-
-    // const keys = await redisService.keys('contact-mes');
-    // await redisService.del(...(keys as RedisKey[]));
+    const newContactMe = await createContactMe(parsed.data);
 
     const response = NextResponse.json({
       message: 'create contact me',

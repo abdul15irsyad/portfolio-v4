@@ -112,7 +112,7 @@ export const ContactMeView = () => {
 
     if (error?.body?.code === 'VALIDATION_ERROR') {
       error.body.errors?.forEach((error) => {
-        setError(error.field as any, {
+        setError(error.field as 'name' | 'address' | 'message', {
           type: 'required',
           message:
             error.code === 'REQUIRED'

@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { SetStateAction } from 'react';
+import { MouseEvent, SetStateAction } from 'react';
 
 import styles from './image-preview.module.css';
 
@@ -16,8 +16,9 @@ type Prop = {
 };
 
 const ImagePreview = ({ modal, setModal }: Prop) => {
-  const handleClick = (e: any) => {
-    if (!['img', 'h6'].includes(e.target.tagName.toLowerCase())) {
+  const handleClick = (e: MouseEvent<HTMLDivElement>) => {
+    const tagName = (e.target as HTMLElement).tagName.toLowerCase();
+    if (!['img', 'h6'].includes(tagName)) {
       setModal({ ...modal, show: false });
       document.body.style.overflow = 'auto';
     }

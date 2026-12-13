@@ -15,6 +15,7 @@ import ImagePreview, {
 import { useHighlight } from '@/app/(hooks)/use-highlight';
 import { Blog as BlogInterface } from '@/types/blog.type';
 import { renderTimestamp } from '@/utils/date.util';
+import { sanitizeRichText } from '@/utils/html.util';
 import { calculateMinutesRead } from '@/utils/string.util';
 
 import { BlogDetailReferences } from './blog-detail-reference';
@@ -25,6 +26,10 @@ export const BlogDetail = ({ blog }: { blog: BlogInterface }) => {
       calculateMinutesRead({
         text: sanitize(blog.content),
       }),
+    [blog.content],
+  );
+  const safeContent = useMemo(
+    () => sanitizeRichText(blog.content),
     [blog.content],
   );
   const router = useRouter();
@@ -121,13 +126,13 @@ export const BlogDetail = ({ blog }: { blog: BlogInterface }) => {
             alt={blog.featureImage!.originalFileName}
             width={1000}
             height={300}
-            quality={100}
+            quality={85}
             priority={true}
           />
         </div>
         <div
           className='blog-detail-content'
-          dangerouslySetInnerHTML={{ __html: blog.content }}
+          dangerouslySetInnerHTML={{ __html: safeContent }}
           ref={blogContent}
         />
         <div className='blog-detail-tags'>

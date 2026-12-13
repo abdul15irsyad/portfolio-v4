@@ -1,35 +1,44 @@
 name: portfolio
-
 services:
   app:
     container_name: portfolio-app
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_ENV: ${NEXT_PUBLIC_ENV:-local}
+        NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL:-http://localhost:4002}
+        NEXT_PUBLIC_GA_MEASUREMENT_ID: ${NEXT_PUBLIC_GA_MEASUREMENT_ID:-}
+        NEXT_PUBLIC_EXPERIMENTAL: ${NEXT_PUBLIC_EXPERIMENTAL:-true}
+        NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
     ports:
       - '4002:3000'
     environment:
-      - APP_ENV=local
-      - NEXT_PUBLIC_BASE_URL="http://localhost:4002"
-      - NEXT_PUBLIC_GA_MEASUREMENT_ID=GA_MEASUREMENT_ID
-      - NEXT_PUBLIC_EXPERIMENTAL=true
-      - DATABASE_URL=postgres://postgres:Qwerty123@database:5432/portfolio
-      - REDIS_URL=redis://cache:6379/1
-      - SENTRY_DSN=https://d16140d5bf02f802b5d2134985cf176c@o4506720354304000.ingest.us.sentry.io/4507581075619840
+      APP_ENV: ${APP_ENV:-local}
+      DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@database:5432/${POSTGRES_DB:-portfolio}
+      REDIS_URL: redis://cache:6379/1
+      SENTRY_DSN: ${SENTRY_DSN:-}
     depends_on:
-      - database
-      - cache
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_started
     networks:
       - portfolio-network
 
   database:
     container_name: portfolio-db
-    image: postgres:latest
+    image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: Qwerty123
-      POSTGRES_DB: portfolio
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-portfolio}
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-postgres}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
     networks:
       - portfolio-network
     volumes:
@@ -37,7 +46,7 @@ services:
 
   cache:
     container_name: portfolio-redis
-    image: redis:latest
+    image: redis:7-alpine
     restart: unless-stopped
     networks:
       - portfolio-network

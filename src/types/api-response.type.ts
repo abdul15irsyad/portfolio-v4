@@ -22,7 +22,7 @@ export interface ApiResponseError {
   body: {
     message: string;
     code?: string;
-    error?: any;
+    error?: unknown;
     errors?: {
       field: string;
       code: string;

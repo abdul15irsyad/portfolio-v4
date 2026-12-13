@@ -19,7 +19,7 @@ export const useHighlight = () => {
         const CopyButtonPlugin = require('highlightjs-copy');
         hljs.addPlugin(
           new CopyButtonPlugin({
-            hook: (text: string, el: any) => {
+            hook: (text: string, el: { result: { language?: string } }) => {
               if (el.result.language === 'bash') {
                 text = text.replace('$ ', '');
                 text = text.replace(/\n\$/g, '\n');

@@ -1,40 +1,47 @@
-# Stage 1: Install dependencies and build the app
-FROM node:20 AS builder
+# syntax=docker/dockerfile:1
 
-# Set working directory
+# ---- deps: install dependencies from package-lock.json ----
+FROM node:20-alpine AS deps
 WORKDIR /app
+RUN apk add --no-cache libc6-compat openssl
+COPY package.json package-lock.json ./
+COPY src/lib/prisma/schema.prisma ./src/lib/prisma/schema.prisma
+RUN npm ci --ignore-scripts && npx prisma generate
 
-# Copy package.json and yarn.lock
-COPY package.json yarn.lock ./
-
-# Install dependencies
-RUN yarn install --frozen-lockfile --ignore-scripts
-
-# Copy the rest of the application code
+# ---- builder: build the Next.js app ----
+FROM node:20-alpine AS builder
+WORKDIR /app
+RUN apk add --no-cache libc6-compat openssl
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Build the Next.js app
-RUN yarn build
+# NEXT_PUBLIC_* values are inlined at build time, so they must be build args.
+ARG NEXT_PUBLIC_ENV
+ARG NEXT_PUBLIC_BASE_URL
+ARG NEXT_PUBLIC_GA_MEASUREMENT_ID
+ARG NEXT_PUBLIC_EXPERIMENTAL
+ARG NEXT_PUBLIC_SENTRY_DSN
+ENV NEXT_PUBLIC_ENV=$NEXT_PUBLIC_ENV \
+    NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL \
+    NEXT_PUBLIC_GA_MEASUREMENT_ID=$NEXT_PUBLIC_GA_MEASUREMENT_ID \
+    NEXT_PUBLIC_EXPERIMENTAL=$NEXT_PUBLIC_EXPERIMENTAL \
+    NEXT_PUBLIC_SENTRY_DSN=$NEXT_PUBLIC_SENTRY_DSN \
+    NEXT_TELEMETRY_DISABLED=1
+RUN npm run build
 
-# Stage 2: Run the app with a smaller image
-FROM builder AS runner
-
-# Set working directory
+# ---- runner: minimal runtime image ----
+FROM node:20-alpine AS runner
 WORKDIR /app
+RUN apk add --no-cache libc6-compat openssl
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0
 
-# Install only production dependencies
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./
+COPY --from=builder --chown=node:node /app/public ./public
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 
-# Copy the built application from the builder stage
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/public ./public
-
-# Expose the port on which the app runs
+USER node
 EXPOSE 3000
-
-# Set environment variables (optional)
-ENV NODE_ENV=production
-
-# Run the app
-CMD ["yarn", "start"]
+CMD ["node", "server.js"]

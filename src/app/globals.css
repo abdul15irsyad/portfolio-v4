@@ -875,7 +875,7 @@ ul li {
 .portfolio-detail {
   padding-top: 8rem;
 }
-@media (max-width: 767p) {
+@media (max-width: 767px) {
   .portfolio-detail {
     padding-top: 3rem;
   }
