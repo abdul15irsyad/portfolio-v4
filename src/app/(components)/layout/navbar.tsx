@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Nav,
   Navbar as BootstrapNavbar,
@@ -23,34 +23,21 @@ export const Navbar = () => {
   const rootPath = `/${usePathname().split('/')[1]}`;
   const [isShrunk, setIsShrunk] = useState<boolean>(false);
   const [show, setShow] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState<number>(0);
   const [isVisible, setIsVisible] = useState(true);
-
-  const checkShrunk = useCallback(() => {
-    const scrollTop = document.documentElement.scrollTop;
-    if (scrollTop > 50) setIsShrunk(true);
-    else if (scrollTop <= 0) setIsShrunk(false);
-  }, []);
-  useEffect(() => checkShrunk(), [checkShrunk]);
-
-  const checkVisible = useCallback(() => {
-    // visible
-    const currentScrollY = window.scrollY;
-    if (currentScrollY > lastScrollY) setIsVisible(false);
-    else setIsVisible(true);
-    setLastScrollY(currentScrollY);
-  }, [lastScrollY]);
-
-  const handleScroll = useCallback(() => {
-    checkShrunk();
-    checkVisible();
-  }, [checkShrunk, checkVisible]);
+  const lastScrollY = useRef(0);
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      const scrollTop = document.documentElement.scrollTop;
+      if (scrollTop > 50) setIsShrunk(true);
+      else if (scrollTop <= 0) setIsShrunk(false);
+      const currentScrollY = window.scrollY;
+      setIsVisible(currentScrollY <= lastScrollY.current);
+      lastScrollY.current = currentScrollY;
     };
-  }, [handleScroll, lastScrollY]);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleChangeLanguage = useCallback(
     (newLanguage: string) => {

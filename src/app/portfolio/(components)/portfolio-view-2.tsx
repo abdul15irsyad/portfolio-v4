@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import nProgress from 'nprogress';
 import { parseAsInteger, useQueryState } from 'nuqs';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Placeholder } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 
@@ -28,19 +28,23 @@ export const PortfolioView2 = () => {
   const [year, setYear] = useQueryState('year', { defaultValue: 'all' });
   const [type, setType] = useQueryState('type', { defaultValue: 'all' });
   const limit = 6;
-  const isFirstRender = useRef(true);
-
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [page]);
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    setPage(1);
-  }, [year, type, setPage]);
+  const handleSetYear = useCallback(
+    (value: string | null) => {
+      setYear(value);
+      setPage(1);
+    },
+    [setYear, setPage],
+  );
+  const handleSetType = useCallback(
+    (value: string | null) => {
+      setType(value);
+      setPage(1);
+    },
+    [setType, setPage],
+  );
 
   const { data: portfoliosResponse, isLoading: portfoliosLoading } = useQuery({
     queryKey: ['portfolios', { page, limit, type, year }],
@@ -74,10 +78,10 @@ export const PortfolioView2 = () => {
             />
             <PortfolioFilter2
               year={year}
-              setYear={setYear}
+              setYear={handleSetYear}
               portfolioYears={portfolioYears}
               type={type}
-              setType={setType}
+              setType={handleSetType}
               portfolioCategories={portfolioCategories}
             />
             {!portfoliosLoading ? (

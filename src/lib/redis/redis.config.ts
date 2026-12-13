@@ -11,9 +11,29 @@ export const REDIS_TTL = process.env.REDIS_TTL ? +process.env.REDIS_TTL : 1800;
 
 const redisOptions: RedisOptions = {
   connectionName: 'portfolio',
-  retryStrategy: () => null,
+  // Reconnect with capped backoff (200ms, 400ms, ... up to 5s) instead of
+  // giving up after the first disconnect.
+  retryStrategy: (times) => Math.min(times * 200, 5000),
+  // While disconnected, reject commands immediately instead of queueing them,
+  // so callers fall back to the DB right away. RedisService handles the error.
+  enableOfflineQueue: false,
+  maxRetriesPerRequest: 1,
 };
-const redisClientSingleton = () => new Redis(REDIS_URL, redisOptions);
+const redisClientSingleton = () => {
+  const client = new Redis(REDIS_URL, redisOptions);
+  // Log a connection error once per outage instead of on every retry.
+  let isDown = false;
+  client.on('error', (error) => {
+    if (isDown) return;
+    isDown = true;
+    // eslint-disable-next-line no-console
+    console.error('[redis] connection error:', error.message);
+  });
+  client.on('ready', () => {
+    isDown = false;
+  });
+  return client;
+};
 
 type RedisClientSingleton = ReturnType<typeof redisClientSingleton>;
 

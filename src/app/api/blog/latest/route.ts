@@ -11,12 +11,8 @@ export async function GET() {
     const blog = await cache(`blog:latest`, () => getLatestBlog());
     if (!blog) {
       return NextResponse.json(
-        {
-          status: 400,
-          message: 'blog not found',
-          error: 'not found',
-        },
-        { status: 400 },
+        { message: 'blog not found', error: 'not found' },
+        { status: 404 },
       );
     }
     return NextResponse.json({

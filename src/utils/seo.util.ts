@@ -4,7 +4,7 @@ import { handleError } from './error.util';
 
 export const extractSeoData = async (url: string) => {
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
     if (!response.ok) {
       throw new Error(
         `error fetching url: ${url}, status code: ${response.status}`,

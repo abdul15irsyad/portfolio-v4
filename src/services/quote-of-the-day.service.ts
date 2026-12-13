@@ -1,5 +1,4 @@
 import axios from 'axios';
-import https from 'https';
 
 import { redisService } from '@/lib/redis/redis.util';
 import {
@@ -31,9 +30,6 @@ const getQuotable = async () => {
   ];
   // const randomTags = shuffle(tags).slice(0, randomInt(1, tags.length));
   const maxLength = randomInt(15, 20) * 10;
-  const agent = new https.Agent({
-    rejectUnauthorized: false, // Set to 'false' to allow self-signed certificates (not recommended for production)
-  });
   const res = await axios.get<IQuoteOfTheDayResponse>(
     'https://api.quotable.io/random',
     {
@@ -41,7 +37,7 @@ const getQuotable = async () => {
         maxLength,
         tags: tags.join('|'),
       },
-      httpsAgent: agent,
+      timeout: 5000,
     },
   );
   return res.data;

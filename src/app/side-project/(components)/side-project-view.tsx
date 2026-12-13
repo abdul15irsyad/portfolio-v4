@@ -17,21 +17,45 @@ import { capitalizeEachWord } from '@/utils/change-case';
 
 import { SideProjectItem } from './side-project-item';
 
+const getSlugFromStackIcon = (icon: string) =>
+  slugify(icon.split('/').pop()!.split('.')[0]!);
 export const SideProjectView = () => {
   const { t } = useTranslation();
   const [page, setPage] = useQueryState('page', parseAsInteger.withDefault(1));
   const limit = 6;
-  const [filteredSideProjects, setFilteredSideProjects] =
-    useState(sideProjects);
+  const [activeStacks, setActiveStacks] = useState<string[]>([]);
+  const filteredSideProjects = useMemo(
+    () =>
+      activeStacks.length > 0
+        ? sideProjects.filter((sideProject) =>
+            activeStacks.every((activeStack) =>
+              sideProject.stacks.find(
+                (stack) => getSlugFromStackIcon(stack.icon) === activeStack,
+              ),
+            ),
+          )
+        : sideProjects,
+    [activeStacks],
+  );
   const paginatedSideProjects = useMemo(
     () => paginatedArray(filteredSideProjects, { page, limit }),
     [filteredSideProjects, page],
   );
-  const [activeStacks, setActiveStacks] = useState<string[]>([]);
-  const getSlugFromStackIcon = useCallback(
-    (icon: string) => slugify(icon.split('/').pop()!.split('.')[0]!),
-    [],
+  const toggleStack = useCallback(
+    (slug: string) => {
+      setActiveStacks((prev) =>
+        prev.includes(slug)
+          ? prev.filter((activeStack) => activeStack !== slug)
+          : [...prev, slug],
+      );
+      setPage(1);
+    },
+    [setPage],
   );
+  const clearStacks = useCallback(() => {
+    setActiveStacks([]);
+    setPage(1);
+  }, [setPage]);
   const stacks = useMemo(
     () =>
       filteredSideProjects
@@ -48,27 +72,12 @@ export const SideProjectView = () => {
           slug: getSlugFromStackIcon(stack.icon),
         }))
         .sort((a, b) => (a.slug < b.slug ? -1 : 1)),
-    [filteredSideProjects, getSlugFromStackIcon],
+    [filteredSideProjects],
   );
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [page]);
-
-  useEffect(() => {
-    setPage(1);
-    setFilteredSideProjects(
-      activeStacks.length > 0
-        ? sideProjects.filter((sideProject) =>
-            activeStacks.every((activeStack) =>
-              sideProject.stacks.find(
-                (stack) => getSlugFromStackIcon(stack.icon) === activeStack,
-              ),
-            ),
-          )
-        : sideProjects,
-    );
-  }, [activeStacks, getSlugFromStackIcon, setPage]);
 
   return (
     <div className='side-project section doodle-background'>
@@ -84,13 +93,7 @@ export const SideProjectView = () => {
                 <div
                   key={index}
                   className={`stack ${activeStacks?.includes(slug) ? 'active' : ''}`}
-                  onClick={() =>
-                    setActiveStacks((prev) => {
-                      return prev?.includes(slug)
-                        ? prev?.filter((t) => t !== slug)
-                        : [...(prev ?? []), slug];
-                    })
-                  }
+                  onClick={() => toggleStack(slug)}
                 >
                   <Image
                     src={icon}
@@ -110,7 +113,7 @@ export const SideProjectView = () => {
                 (activeStacks ?? []).length > 0 ? 'visible' : 'hidden',
             }}
           >
-            <ClearButton onClick={() => setActiveStacks([])} />
+            <ClearButton onClick={clearStacks} />
           </div>
         </div>
         <div className='row'>
