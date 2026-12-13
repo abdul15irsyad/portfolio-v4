@@ -2,7 +2,6 @@
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import axios from 'axios';
-import { AnimatePresence, motion } from 'motion/react';
 import nProgress from 'nprogress';
 import { parseAsInteger, useQueryState } from 'nuqs';
 import { useCallback, useEffect } from 'react';
@@ -10,6 +9,7 @@ import { Placeholder } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 
 import { Empty } from '@/app/(components)/empty/empty';
+import { AnimatedList } from '@/app/(components)/motion/animated-list';
 import { Pagination } from '@/app/(components)/pagination/pagination';
 import { SectionTitle } from '@/app/(components)/section-title/section-title.component';
 import PortfolioItem2 from '@/app/portfolio/(components)/portfolio-item-2';
@@ -17,7 +17,6 @@ import {
   portfolioCategories,
   portfolioYears,
 } from '@/data/portfolio-category.data';
-import { gridItem } from '@/lib/motion/variants';
 import { Portfolio } from '@/types/portfolio.type';
 import { capitalizeEachWord } from '@/utils/change-case';
 
@@ -114,18 +113,12 @@ export const PortfolioView2 = () => {
         >
           {!portfoliosLoading ? (
             (portfoliosResponse?.data?.length ?? 0) > 0 ? (
-              <AnimatePresence mode='popLayout' initial={false}>
-                {portfoliosResponse?.data?.map((portfolio) => (
-                  <motion.div
-                    key={portfolio.slug ?? portfolio.title}
-                    layout
-                    className='col-xxl-4 col-md-6 col-12 gx-4 gy-md-4 gy-3'
-                    {...gridItem}
-                  >
-                    <PortfolioItem2 {...portfolio} />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+              <AnimatedList
+                items={portfoliosResponse?.data ?? []}
+                getKey={(portfolio) => portfolio.slug ?? portfolio.title}
+                itemClassName='col-xxl-4 col-md-6 col-12 gx-4 gy-md-4 gy-3'
+                renderItem={(portfolio) => <PortfolioItem2 {...portfolio} />}
+              />
             ) : (
               <Empty />
             )

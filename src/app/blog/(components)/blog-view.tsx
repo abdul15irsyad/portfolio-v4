@@ -1,23 +1,25 @@
 'use client';
 
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { useQueryState } from 'nuqs';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ClearButton } from '@/app/(components)/clear-button';
 import Donate from '@/app/(components)/donate/donate';
 import { Empty } from '@/app/(components)/empty/empty';
+import { AnimatedList } from '@/app/(components)/motion/animated-list';
 import { Pagination } from '@/app/(components)/pagination/pagination';
 import { SearchBar } from '@/app/(components)/search-bar/search-bar';
 import { SectionTitle } from '@/app/(components)/section-title/section-title.component';
-import { gridItem } from '@/lib/motion/variants';
+import { EASE_OUT } from '@/lib/motion/variants';
 import { Blog } from '@/types/blog.type';
 import { capitalize, capitalizeEachWord } from '@/utils/change-case';
 
 import BlogItem from './blog-item';
 
 const BLOGS_PER_PAGE = 5;
+const TAGS_COLLAPSED_HEIGHT = 220;
 
 type BlogViewProps = {
   blogs: Blog[];
@@ -31,6 +33,13 @@ export const BlogView = ({ blogs, tags }: BlogViewProps) => {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [isTagsExpand, setIsTagsExpand] = useState<boolean>(false);
+  const tagsRef = useRef<HTMLDivElement>(null);
+  // Only collapse the tags panel when its content is taller than the limit.
+  const [canCollapseTags, setCanCollapseTags] = useState(true);
+  useEffect(() => {
+    if (!tagsRef.current) return;
+    setCanCollapseTags(tagsRef.current.scrollHeight > TAGS_COLLAPSED_HEIGHT);
+  }, [tags]);
 
   const filteredBlogs = useMemo(() => {
     let result = blogs;
@@ -113,13 +122,11 @@ export const BlogView = ({ blogs, tags }: BlogViewProps) => {
               ) : (
                 <>
                   <div style={{ position: 'relative' }}>
-                    <AnimatePresence mode='popLayout' initial={false}>
-                      {paginatedBlogs.map((blog) => (
-                        <motion.div key={blog.id} layout {...gridItem}>
-                          <BlogItem blog={blog} />
-                        </motion.div>
-                      ))}
-                    </AnimatePresence>
+                    <AnimatedList
+                      items={paginatedBlogs}
+                      getKey={(blog) => blog.id}
+                      renderItem={(blog) => <BlogItem blog={blog} />}
+                    />
                   </div>
                   <div className='blogs-meta'>
                     <div
@@ -142,16 +149,27 @@ export const BlogView = ({ blogs, tags }: BlogViewProps) => {
               )}
             </div>
             <div className='col-xl-3 col-12 blog-sidebar'>
-              <div
+              <motion.div
+                ref={tagsRef}
                 className={`all-tags box-container ${isTagsExpand ? 'expand' : ''}`}
+                initial={false}
+                animate={{
+                  height:
+                    isTagsExpand || !canCollapseTags
+                      ? 'auto'
+                      : TAGS_COLLAPSED_HEIGHT,
+                }}
+                transition={{ duration: 0.35, ease: EASE_OUT }}
               >
-                <div className='overlay'>
-                  <i
-                    className='bi bi-chevron-down'
-                    title={`${isTagsExpand ? 'collapse' : 'expand'}`}
-                    onClick={() => setIsTagsExpand(!isTagsExpand)}
-                  ></i>
-                </div>
+                {canCollapseTags && (
+                  <div className='overlay'>
+                    <i
+                      className='bi bi-chevron-down'
+                      title={`${isTagsExpand ? 'collapse' : 'expand'}`}
+                      onClick={() => setIsTagsExpand(!isTagsExpand)}
+                    ></i>
+                  </div>
+                )}
                 <h5 className='all-tags-title box-container-title'>
                   <i className='bi bi-tags'></i>
                   <span>{capitalize(t('tags'))}</span>
@@ -174,7 +192,7 @@ export const BlogView = ({ blogs, tags }: BlogViewProps) => {
                     {capitalizeEachWord(t('no-tag'))}
                   </div>
                 )}
-              </div>
+              </motion.div>
               <Donate />
             </div>
           </div>

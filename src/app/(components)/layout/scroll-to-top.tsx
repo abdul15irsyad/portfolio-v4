@@ -1,32 +1,39 @@
 'use client';
-
+import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 
-import styles from './scroll-to-top.module.css';
+import { EASE_OUT } from '@/lib/motion/variants';
 
+import styles from './scroll-to-top.module.css';
+const SHOW_AFTER_SCROLL_Y = 600;
 export const ScrollToTop = () => {
   const [show, setShow] = useState(false);
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   useEffect(() => {
-    window.addEventListener('scroll', () => {
-      if (document.documentElement.scrollTop > 600) setShow(true);
-      else setShow(false);
-    });
+    const handleScroll = () =>
+      setShow(document.documentElement.scrollTop > SHOW_AFTER_SCROLL_Y);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
   return (
-    <div
-      className={styles['scroll-to-top']}
-      style={{
-        display: show ? 'block' : 'none',
-      }}
-      onClick={handleScrollTop}
-    >
-      <div className={styles['button-scroll-to-top']}>
-        <i className='bi bi-chevron-up'></i>
-      </div>
-    </div>
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          className={styles['scroll-to-top']}
+          onClick={handleScrollTop}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 8 }}
+          transition={{ duration: 0.2, ease: EASE_OUT }}
+        >
+          <div className={styles['button-scroll-to-top']}>
+            <i className='bi bi-chevron-up'></i>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
