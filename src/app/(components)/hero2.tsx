@@ -20,7 +20,7 @@ import {
   IconServer,
   IconSettings,
 } from '@tabler/icons-react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 
@@ -28,6 +28,7 @@ import { yearsOfExperience } from '@/data/work-experiences.data';
 import { capitalize } from '@/utils/change-case';
 
 import { useCustomMediaQuery } from '../(hooks)/use-custom-media-query';
+import { RevealGroup, RevealItem } from './motion/reveal';
 import { CustomMantineProvider } from './provider/mantine-provider';
 import { TextAnimation } from './text-animation/text-animation';
 
@@ -104,61 +105,71 @@ const Hero2Content = () => {
           </Box>
           <Box p='xl'>
             <motion.div
-              animate={{ y: [0, -15, 0] }}
-              transition={{
-                duration: (Math.PI / 0.02) * (1 / 60), // matches your rAF speed
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
             >
-              <Image
-                src={'/hero3.png'}
-                alt='hero'
-                width={400}
-                height={400}
-                priority
-              />
+              {/* Slow, small float. Kept separate from the entrance above. */}
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              >
+                <Image
+                  src={'/hero3.png'}
+                  alt='hero'
+                  width={400}
+                  height={400}
+                  priority
+                />
+              </motion.div>
             </motion.div>
           </Box>
         </Group>
-        <Flex
-          direction='row'
-          justify='center'
-          gap='1rem'
-          mt={'2rem'}
-          px={isDesktop ? undefined : 'lg'}
-          mb='-4rem'
-          style={{
-            flexWrap: isDesktop ? undefined : 'wrap',
-          }}
-        >
-          {features.map(({ Icon, title }, index) => (
-            <Stack
-              key={index}
-              align='center'
-              justify='center'
-              gap='lg'
-              bg={'white'}
-              w={isDesktop ? '180px' : '160px'}
-              bd={`1px solid ${theme.colors.gray[3]}`}
-              style={{
-                aspectRatio: '1.1/1',
-                borderRadius: '0.75rem',
-              }}
-            >
-              <Box>
-                <Icon
-                  size='2rem'
-                  stroke={1.25}
-                  color={theme.colors[theme.primaryColor][7]}
-                />
-              </Box>
-              <Text fw={700} size='sm' ta='center'>
-                {title}
-              </Text>
-            </Stack>
-          ))}
-        </Flex>
+        <RevealGroup staggerChildren={0.08} delayChildren={0.2}>
+          <Flex
+            direction='row'
+            justify='center'
+            gap='1rem'
+            mt={'2rem'}
+            px={isDesktop ? undefined : 'lg'}
+            mb='-4rem'
+            style={{
+              flexWrap: isDesktop ? undefined : 'wrap',
+            }}
+          >
+            {features.map(({ Icon, title }) => (
+              <RevealItem key={title}>
+                <Stack
+                  align='center'
+                  justify='center'
+                  gap='lg'
+                  bg={'white'}
+                  w={isDesktop ? '180px' : '160px'}
+                  bd={`1px solid ${theme.colors.gray[3]}`}
+                  style={{
+                    aspectRatio: '1.1/1',
+                    borderRadius: '0.75rem',
+                  }}
+                >
+                  <Box>
+                    <Icon
+                      size='2rem'
+                      stroke={1.25}
+                      color={theme.colors[theme.primaryColor][7]}
+                    />
+                  </Box>
+                  <Text fw={700} size='sm' ta='center'>
+                    {title}
+                  </Text>
+                </Stack>
+              </RevealItem>
+            ))}
+          </Flex>
+        </RevealGroup>
       </Container>
     </Box>
   );

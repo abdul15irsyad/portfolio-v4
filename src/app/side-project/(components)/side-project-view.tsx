@@ -1,5 +1,6 @@
 'use client';
 
+import { AnimatePresence, motion } from 'motion/react';
 import Image from 'next/image';
 import { parseAsInteger, useQueryState } from 'nuqs';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -11,6 +12,7 @@ import { Empty } from '@/app/(components)/empty/empty';
 import { Pagination } from '@/app/(components)/pagination/pagination';
 import { SectionTitle } from '@/app/(components)/section-title/section-title.component';
 import { sideProjects } from '@/data/side-projects.data';
+import { gridItem } from '@/lib/motion/variants';
 import { SideProject } from '@/types/side-project.type';
 import { paginatedArray } from '@/utils/array.util';
 import { capitalizeEachWord } from '@/utils/change-case';
@@ -116,11 +118,20 @@ export const SideProjectView = () => {
             <ClearButton onClick={clearStacks} />
           </div>
         </div>
-        <div className='row'>
+        <div className='row' style={{ position: 'relative' }}>
           {paginatedSideProjects.length > 0 ? (
-            paginatedSideProjects?.map((sideProject, index) => (
-              <SideProjectItem key={index} {...sideProject} />
-            ))
+            <AnimatePresence mode='popLayout' initial={false}>
+              {paginatedSideProjects.map((sideProject) => (
+                <motion.div
+                  key={sideProject.img}
+                  layout
+                  className='col-xl-4 col-md-6'
+                  {...gridItem}
+                >
+                  <SideProjectItem {...sideProject} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
           ) : (
             <div style={{ padding: '2rem 1rem' }}>
               <Empty />

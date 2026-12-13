@@ -1,3 +1,4 @@
+'use client';
 import {
   Badge,
   Box,
@@ -20,6 +21,7 @@ import { capitalize, capitalizeEachWord } from '@/utils/change-case';
 import { getShortLongDate } from '@/utils/date.util';
 
 import { useCustomMediaQuery } from '../(hooks)/use-custom-media-query';
+import { Reveal } from './motion/reveal';
 import { CustomMantineProvider } from './provider/mantine-provider';
 
 const WorkExperience2Content = () => {
@@ -35,17 +37,21 @@ const WorkExperience2Content = () => {
         px={isDesktop ? undefined : isMobile ? 0 : 'xl'}
       >
         <Stack>
-          <Title ta='center' c={theme.primaryColor} variant='h5'>
-            {capitalizeEachWord(t('work-experience'))}
-          </Title>
-          <Box
-            w={100}
-            m='1rem auto 2.5rem'
-            style={{
-              borderTop: '3px dashed',
-              borderColor: theme.colors.gray[5],
-            }}
-          />
+          <Reveal>
+            <Title ta='center' c={theme.primaryColor} variant='h5'>
+              {capitalizeEachWord(t('work-experience'))}
+            </Title>
+          </Reveal>
+          <Reveal>
+            <Box
+              w={100}
+              m='1rem auto 2.5rem'
+              style={{
+                borderTop: '3px dashed',
+                borderColor: theme.colors.gray[5],
+              }}
+            />
+          </Reveal>
           <Stack gap={isDesktop ? 'xl' : 'md'}>
             {workExperiences.map(
               (
@@ -79,113 +85,119 @@ const WorkExperience2Content = () => {
                     : `${monthDiff} ${t('month')}`;
                 const weekDiff = dayjs(endDate).diff(startDate, 'weeks');
                 return (
-                  <Stack
-                    key={index}
-                    p='xl'
-                    bdrs='lg'
-                    gap='sm'
-                    bg='white'
-                    bd={
-                      isMobile ? undefined : `1px solid ${theme.colors.gray[5]}`
-                    }
-                    style={{
-                      boxShadow: isDesktop
-                        ? `0px 0px 10px ${theme.colors.gray[4]}`
-                        : undefined,
-                    }}
-                  >
-                    <Group align='center' justify='space-between'>
-                      <Group gap='md'>
-                        <Box bdrs='md' style={{ overflow: 'hidden' }}>
-                          <Image
-                            src={company.logo}
-                            alt={company.name}
-                            width={36}
-                            height={36}
-                          />
-                        </Box>
-                        <Stack gap={0}>
-                          <Title size='h4' c={theme.primaryColor}>
-                            {position}
-                          </Title>
-                          <Text fw={500}>
-                            {isDesktop ? (
-                              company.fullname ?? company.name
-                            ) : (
-                              <Group gap={5}>
-                                <span>{company.name}</span>
-                                <Text
-                                  component='span'
-                                  fs='italic'
-                                  c={theme.colors.gray[7]}
-                                >
-                                  ({start.short} - {end.short})
-                                </Text>
-                              </Group>
-                            )}
-                          </Text>
-                        </Stack>
-                      </Group>
-                      {isDesktop && (
-                        <Box me='lg'>
-                          <Tooltip
-                            label={
-                              monthDiff > 0 ? workDuration : `${weekDiff} week`
-                            }
-                          >
-                            <Text fs='italic' c='gray.6'>
-                              {start.long} - {end.long}
+                  <Reveal key={index}>
+                    <Stack
+                      p='xl'
+                      bdrs='lg'
+                      gap='sm'
+                      bg='white'
+                      bd={
+                        isMobile
+                          ? undefined
+                          : `1px solid ${theme.colors.gray[5]}`
+                      }
+                      style={{
+                        boxShadow: isDesktop
+                          ? `0px 0px 10px ${theme.colors.gray[4]}`
+                          : undefined,
+                      }}
+                    >
+                      <Group align='center' justify='space-between'>
+                        <Group gap='md'>
+                          <Box bdrs='md' style={{ overflow: 'hidden' }}>
+                            <Image
+                              src={company.logo}
+                              alt={company.name}
+                              width={36}
+                              height={36}
+                            />
+                          </Box>
+                          <Stack gap={0}>
+                            <Title size='h4' c={theme.primaryColor}>
+                              {position}
+                            </Title>
+                            <Text fw={500}>
+                              {isDesktop ? (
+                                company.fullname ?? company.name
+                              ) : (
+                                <Group gap={5}>
+                                  <span>{company.name}</span>
+                                  <Text
+                                    component='span'
+                                    fs='italic'
+                                    c={theme.colors.gray[7]}
+                                  >
+                                    ({start.short} - {end.short})
+                                  </Text>
+                                </Group>
+                              )}
                             </Text>
-                          </Tooltip>
-                        </Box>
-                      )}
-                    </Group>
-                    <Box>
-                      <List
-                        pt='md'
-                        pb='md'
-                        pl={isDesktop ? 'md' : undefined}
-                        c='gray.7'
-                        spacing='xs'
-                        styles={{
-                          itemWrapper: {
-                            alignItems: 'flex-start',
-                          },
-                        }}
-                        icon={
-                          <IconCircleCheck
-                            color={theme.colors[theme.primaryColor][7]}
-                            size='1em'
-                          />
-                        }
-                      >
-                        {(
-                          desc ??
-                          translates?.find(({ lang }) => lang === i18n.language)
-                            ?.desc
-                        )?.map((item, index) => (
-                          <List.Item fw={400} key={index}>
-                            {item}
-                          </List.Item>
-                        ))}
-                      </List>
-                    </Box>
-                    <Group gap={8}>
-                      {techStacks?.map((techStack, index) => (
-                        <Badge
-                          key={index}
-                          tt='none'
-                          bdrs='md'
-                          size='lg'
-                          variant='light'
-                          color='blue'
-                          fw={500}
+                          </Stack>
+                        </Group>
+                        {isDesktop && (
+                          <Box me='lg'>
+                            <Tooltip
+                              label={
+                                monthDiff > 0
+                                  ? workDuration
+                                  : `${weekDiff} week`
+                              }
+                            >
+                              <Text fs='italic' c='gray.6'>
+                                {start.long} - {end.long}
+                              </Text>
+                            </Tooltip>
+                          </Box>
+                        )}
+                      </Group>
+                      <Box>
+                        <List
+                          pt='md'
+                          pb='md'
+                          pl={isDesktop ? 'md' : undefined}
+                          c='gray.7'
+                          spacing='xs'
+                          styles={{
+                            itemWrapper: {
+                              alignItems: 'flex-start',
+                            },
+                          }}
+                          icon={
+                            <IconCircleCheck
+                              color={theme.colors[theme.primaryColor][7]}
+                              size='1em'
+                            />
+                          }
                         >
-                          {techStack}
-                        </Badge>
-                      ))}
-                    </Group>
-                  </Stack>
+                          {(
+                            desc ??
+                            translates?.find(
+                              ({ lang }) => lang === i18n.language,
+                            )?.desc
+                          )?.map((item, index) => (
+                            <List.Item fw={400} key={index}>
+                              {item}
+                            </List.Item>
+                          ))}
+                        </List>
+                      </Box>
+                      <Group gap={8}>
+                        {techStacks?.map((techStack, index) => (
+                          <Badge
+                            key={index}
+                            tt='none'
+                            bdrs='md'
+                            size='lg'
+                            variant='light'
+                            color='blue'
+                            fw={500}
+                          >
+                            {techStack}
+                          </Badge>
+                        ))}
+                      </Group>
+                    </Stack>
+                  </Reveal>
                 );
               },
             )}

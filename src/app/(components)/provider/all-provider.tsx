@@ -2,6 +2,7 @@
 
 import '@mantine/core/styles.css';
 
+import { MotionConfig } from 'motion/react';
 import { ReactNode } from 'react';
 import { I18nextProvider } from 'react-i18next';
 
@@ -14,7 +15,10 @@ export const AllProvider = ({ children }: { children: ReactNode }) => {
   return (
     <ReactQueryProvider>
       <I18nextProvider i18n={i18next}>
-        <AnalyticsProvider>{children}</AnalyticsProvider>
+        {/* Respect the OS "reduce motion" setting for every animation. */}
+        <MotionConfig reducedMotion='user'>
+          <AnalyticsProvider>{children}</AnalyticsProvider>
+        </MotionConfig>
       </I18nextProvider>
     </ReactQueryProvider>
   );

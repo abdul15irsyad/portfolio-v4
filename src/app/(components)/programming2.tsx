@@ -19,6 +19,7 @@ import { Level } from '@/types/programming-skill.interface';
 import { capitalizeEachWord } from '@/utils/change-case';
 
 import { useCustomMediaQuery } from '../(hooks)/use-custom-media-query';
+import { Reveal, RevealGroup, RevealItem } from './motion/reveal';
 import { CustomMantineProvider } from './provider/mantine-provider';
 
 const ProgrammingLogo = ({ logo, name }: { logo: string; name: string }) => (
@@ -127,64 +128,75 @@ const Programming2Content = () => {
   return (
     <Box bg='white' py={isDesktop ? '8rem' : '4rem'}>
       <Container size='xl' px={isDesktop ? undefined : 'xl'}>
-        <Title ta='center' c={theme.primaryColor} variant='h5'>
-          {capitalizeEachWord(t('skills'))}
-        </Title>
-        <Box
-          w={100}
-          m='1rem auto 2.5rem'
-          style={{
-            borderTop: '3px dashed',
-            borderColor: theme.colors.gray[5],
-          }}
-        />
-        <Grid gap='xl'>
-          {programmingSkills.map(({ title, list }, index) => (
-            <Grid.Col key={index} span={{ base: 12, md: 6, lg: 4 }}>
-              <Box className='category' mb='2rem'>
-                <Title order={4} className='category-title' mb='xs' fw={800}>
-                  {capitalizeEachWord(t(title))}
-                </Title>
-                <Group
-                  component='ul'
-                  className='category-items'
-                  gap={8}
-                  wrap='wrap'
-                  style={{ listStyleType: 'none', padding: 0 }}
-                >
-                  {list
-                    .filter(({ isHide }) => !isHide)
-                    .map(({ name, logo, level, href }, itemIndex) => (
-                      <Box component='li' key={itemIndex}>
-                        {href ? (
-                          <Link
-                            href={href}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            style={{ textDecoration: 'none' }}
-                          >
-                            <CategoryItem
-                              name={name}
-                              logo={logo}
-                              level={level}
-                              levelStyle={levelColors[level]}
-                            />
-                          </Link>
-                        ) : (
-                          <CategoryItem
-                            name={name}
-                            logo={logo}
-                            level={level}
-                            levelStyle={levelColors[level]}
-                          />
-                        )}
-                      </Box>
-                    ))}
-                </Group>
-              </Box>
-            </Grid.Col>
-          ))}
-        </Grid>
+        <Reveal>
+          <Title ta='center' c={theme.primaryColor} variant='h5'>
+            {capitalizeEachWord(t('skills'))}
+          </Title>
+          <Box
+            w={100}
+            m='1rem auto 2.5rem'
+            style={{
+              borderTop: '3px dashed',
+              borderColor: theme.colors.gray[5],
+            }}
+          />
+        </Reveal>
+        <RevealGroup>
+          <Grid gap='xl'>
+            {programmingSkills.map(({ title, list }, index) => (
+              <Grid.Col key={index} span={{ base: 12, md: 6, lg: 4 }}>
+                <RevealItem>
+                  <Box className='category' mb='2rem'>
+                    <Title
+                      order={4}
+                      className='category-title'
+                      mb='xs'
+                      fw={800}
+                    >
+                      {capitalizeEachWord(t(title))}
+                    </Title>
+                    <Group
+                      component='ul'
+                      className='category-items'
+                      gap={8}
+                      wrap='wrap'
+                      style={{ listStyleType: 'none', padding: 0 }}
+                    >
+                      {list
+                        .filter(({ isHide }) => !isHide)
+                        .map(({ name, logo, level, href }, itemIndex) => (
+                          <Box component='li' key={itemIndex}>
+                            {href ? (
+                              <Link
+                                href={href}
+                                target='_blank'
+                                rel='noopener noreferrer'
+                                style={{ textDecoration: 'none' }}
+                              >
+                                <CategoryItem
+                                  name={name}
+                                  logo={logo}
+                                  level={level}
+                                  levelStyle={levelColors[level]}
+                                />
+                              </Link>
+                            ) : (
+                              <CategoryItem
+                                name={name}
+                                logo={logo}
+                                level={level}
+                                levelStyle={levelColors[level]}
+                              />
+                            )}
+                          </Box>
+                        ))}
+                    </Group>
+                  </Box>
+                </RevealItem>
+              </Grid.Col>
+            ))}
+          </Grid>
+        </RevealGroup>
       </Container>
     </Box>
   );

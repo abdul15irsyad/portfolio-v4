@@ -12,6 +12,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
+import { Reveal } from '@/app/(components)/motion/reveal';
 import { SectionTitle } from '@/app/(components)/section-title/section-title.component';
 import { ApiResponse, ApiResponseError } from '@/types/api-response.type';
 import { ContactMe } from '@/types/contact-me.type';
@@ -148,17 +149,11 @@ export const ContactMeView = () => {
         <SectionTitle title={capitalizeEachWord(t('contact'))} />
         <div className='row justify-content-center align-items-center'>
           <div className='col-md-6 col-12 d-lg-flex d-none'>
-            <div className='contact-form-image'>
-              <Image
-                src={'/ask.png'}
-                alt='ask'
-                width={320}
-                height={320}
-                data-aos='fade-up'
-              />
-            </div>
+            <Reveal className='contact-form-image'>
+              <Image src={'/ask.png'} alt='ask' width={320} height={320} />
+            </Reveal>
           </div>
-          <div className='col-lg-6 col-md-9 col-12' data-aos='fade-up'>
+          <Reveal className='col-lg-6 col-md-9 col-12' delay={0.1}>
             <Card className='contact-form-wrapper'>
               <h2 className='fw-bold fs-4 text-primary'>
                 {capitalize(t('say-anything-to-me'))}
@@ -256,7 +251,7 @@ export const ContactMeView = () => {
                 </FormProvider>
               )}
             </Card>
-          </div>
+          </Reveal>
         </div>
       </div>
     </div>

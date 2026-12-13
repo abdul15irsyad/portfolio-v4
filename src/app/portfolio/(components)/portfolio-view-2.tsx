@@ -1,7 +1,8 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import axios from 'axios';
+import { AnimatePresence, motion } from 'motion/react';
 import nProgress from 'nprogress';
 import { parseAsInteger, useQueryState } from 'nuqs';
 import { useCallback, useEffect } from 'react';
@@ -16,6 +17,7 @@ import {
   portfolioCategories,
   portfolioYears,
 } from '@/data/portfolio-category.data';
+import { gridItem } from '@/lib/motion/variants';
 import { Portfolio } from '@/types/portfolio.type';
 import { capitalizeEachWord } from '@/utils/change-case';
 
@@ -65,6 +67,9 @@ export const PortfolioView2 = () => {
       nProgress.done();
       return response.data;
     },
+    // Keep showing the current page while the next one loads, so the grid
+    // can animate between them instead of flashing the skeleton.
+    placeholderData: keepPreviousData,
   });
 
   return (
@@ -103,17 +108,24 @@ export const PortfolioView2 = () => {
             )}
           </div>
         </div>
-        <div className='row porfolios mb-lg-5 mb-3'>
+        <div
+          className='row porfolios mb-lg-5 mb-3'
+          style={{ position: 'relative' }}
+        >
           {!portfoliosLoading ? (
             (portfoliosResponse?.data?.length ?? 0) > 0 ? (
-              portfoliosResponse?.data?.map((portfolio, index) => (
-                <div
-                  key={index}
-                  className={`col-xxl-4 col-md-6 col-12 gx-4 gy-md-4 gy-3`}
-                >
-                  <PortfolioItem2 {...portfolio} />
-                </div>
-              ))
+              <AnimatePresence mode='popLayout' initial={false}>
+                {portfoliosResponse?.data?.map((portfolio) => (
+                  <motion.div
+                    key={portfolio.slug ?? portfolio.title}
+                    layout
+                    className='col-xxl-4 col-md-6 col-12 gx-4 gy-md-4 gy-3'
+                    {...gridItem}
+                  >
+                    <PortfolioItem2 {...portfolio} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
             ) : (
               <Empty />
             )

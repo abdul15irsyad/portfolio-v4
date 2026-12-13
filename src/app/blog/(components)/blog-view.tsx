@@ -1,5 +1,6 @@
 'use client';
 
+import { AnimatePresence, motion } from 'motion/react';
 import { useQueryState } from 'nuqs';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +11,7 @@ import { Empty } from '@/app/(components)/empty/empty';
 import { Pagination } from '@/app/(components)/pagination/pagination';
 import { SearchBar } from '@/app/(components)/search-bar/search-bar';
 import { SectionTitle } from '@/app/(components)/section-title/section-title.component';
+import { gridItem } from '@/lib/motion/variants';
 import { Blog } from '@/types/blog.type';
 import { capitalize, capitalizeEachWord } from '@/utils/change-case';
 
@@ -110,9 +112,15 @@ export const BlogView = ({ blogs, tags }: BlogViewProps) => {
                 <Empty />
               ) : (
                 <>
-                  {paginatedBlogs.map((blog) => (
-                    <BlogItem key={blog.id} blog={blog} />
-                  ))}
+                  <div style={{ position: 'relative' }}>
+                    <AnimatePresence mode='popLayout' initial={false}>
+                      {paginatedBlogs.map((blog) => (
+                        <motion.div key={blog.id} layout {...gridItem}>
+                          <BlogItem blog={blog} />
+                        </motion.div>
+                      ))}
+                    </AnimatePresence>
+                  </div>
                   <div className='blogs-meta'>
                     <div
                       className='meta-text'

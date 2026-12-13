@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { Placeholder } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 
+import { Reveal } from '@/app/(components)/motion/reveal';
 import { Blog } from '@/types/blog.type';
 import { capitalize, capitalizeEachWord } from '@/utils/change-case';
 import { renderTimestamp } from '@/utils/date.util';
@@ -39,7 +40,7 @@ export const LatestBlog = () => {
             </Link>
           </div>
           <div className='col-12 col-lg-6'>
-            <div className='latest-blog-item' data-aos='fade-up'>
+            <Reveal className='latest-blog-item'>
               {isLoading ? (
                 <>
                   <Placeholder animation='glow'>
@@ -91,7 +92,7 @@ export const LatestBlog = () => {
                   </>
                 )
               )}
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
