@@ -88,7 +88,7 @@ export const Hero2 = () => {
                 </Button>
                 <Button
                   component='a'
-                  href='/resume-2026-10-22.pdf'
+                  href='/resume-2026-12-17.pdf'
                   target='_blank'
                   rel='noopener noreferrer'
                   size='lg'
